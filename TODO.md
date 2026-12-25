@@ -50,7 +50,7 @@ aujourd'hui — pas encore câblée, voir étape 3 ci-dessous) :
   podium cohérent (deux joueurs à la 1ère place). *(Décision qui annule et remplace une réponse
   précédente de l'utilisateur, qui avait d'abord validé un départage par l'ordre de la liste.)*
 
-### Étape 3 — Interface : navigation + règle de victoire FAITES, reste listé ci-dessous
+### Étape 3 — Interface : tout FAIT sauf le mode équipes (ci-dessous)
 Pas de sélecteur de jeu en haut de l'écran de score (c'était le plan initial) — remplacé par un
 **écran d'accueil** séparé, sur demande explicite de l'utilisateur :
 - FAIT : `HomeScreen.kt` liste les 7 jeux groupés par catégorie (titres de catégorie traduits
@@ -75,11 +75,13 @@ Pas de sélecteur de jeu en haut de l'écran de score (c'était le plan initial)
   supplémentaire). Podium trié selon `winDirection` (ascendant pour LOWEST) au lieu de toujours
   décroissant. Testé sur appareil réel : Skyjo (LOWEST+TARGET, le premier à franchir l'objectif ne
   gagne pas), égalité à deux, Skull King (FIXED_ROUNDS, ne termine plus après une seule manche).
-- RESTE À FAIRE : afficher « Manche {jouées} / {N} » à la place de l'objectif pour les jeux
-  FIXED_ROUNDS (le libellé affiché reste « Objectif de points » même pour Papayoo/Skull King —
-  seul le calcul de fin de partie a été corrigé, pas encore le texte). Autoriser le signe "-"
-  dans la saisie des manches uniquement quand `allowNegativeScores` est vrai pour le jeu
-  sélectionné (`PlayerRow`/`RoundInputChip` filtrent actuellement aux chiffres seulement).
+- FAIT : affichage « Manche {jouées}/{N} » pour les jeux FIXED_ROUNDS — le champ objectif passe
+  en pleine largeur, libellé « Nombre de manches » avant la 1ère manche puis « Manche X/N »
+  ensuite (l'indicateur « Tours joués » séparé disparaît pour ces jeux, l'info est dans ce
+  libellé). Les jeux TARGET gardent l'affichage inchangé. Signe "-" autorisé dans la saisie des
+  manches (`PlayerRow` : `RoundChip`/`RoundInputChip`) uniquement quand `allowNegativeScores` est
+  vrai pour le jeu sélectionné (`sanitizeScoreInput`, un seul "-" en tête). Testé sur appareil
+  réel : Skull King affiche « Manche 1/2 », Skyjo accepte "-12", Flip 7 rejette le "-".
 - RESTE À FAIRE — mode équipes (Belote) : remplacer la liste de joueurs par exactement 2 lignes
   "équipe" fixes (pas de bouton ajouter/supprimer), chacune avec un nom éditable + un champ libre
   "membres" (texte descriptif, ex. "Alice & Bob", pas de suivi individuel par joueur) + total +
