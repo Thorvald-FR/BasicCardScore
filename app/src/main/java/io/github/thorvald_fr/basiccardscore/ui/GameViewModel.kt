@@ -244,6 +244,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             }.toString()
             if (game.teamsMode) {
                 applyTeamsRoster()
+            } else {
+                resetDefaultPlayerNames()
             }
         }
         selectedGame = game
@@ -253,7 +255,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     /**
      * Trims the roster to exactly 2 entries when entering a teams-mode game (see
      * [GameRules.teamsMode]) — teams are 2 fixed rows, no add/remove button. A player still
-     * carrying its untouched default name (e.g. "Player 3") is renamed to a default team name
+     * carrying an untouched default name (see [isDefaultName]) is renamed to a default team name
      * ("Team 1"/"Team 2"); a custom name is left alone.
      */
     private fun applyTeamsRoster() {
@@ -262,10 +264,37 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
         val context = getApplication<Application>()
         players.forEachIndexed { index, player ->
-            if (player.name == context.getString(R.string.player_name_default, player.id)) {
+            if (isDefaultName(player, index)) {
                 player.name = context.getString(R.string.team_name_default, index + 1)
             }
         }
+    }
+
+    /**
+     * The inverse of [applyTeamsRoster]: entering a non-teams game renames a player still
+     * carrying an untouched default team name (e.g. "Team 1", left over from a previous
+     * teams-mode game — see [isDefaultName]) back to a default *player* name ("Player 1"). Names
+     * are shared across every game (see [GameViewModel] persistence), so without this a player
+     * would stay labelled "Team N" forever once any teams-mode game had been played, even for a
+     * purely individual game. A custom name is left alone, same as [applyTeamsRoster].
+     */
+    private fun resetDefaultPlayerNames() {
+        val context = getApplication<Application>()
+        players.forEachIndexed { index, player ->
+            if (isDefaultName(player, index)) {
+                player.name = context.getString(R.string.player_name_default, player.id)
+            }
+        }
+    }
+
+    /** Whether [player]'s name is still an untouched default — either a player default
+     *  ("Player <id>") or a team default ("Team <index + 1>") — rather than one the user typed
+     *  in themselves. Used by [applyTeamsRoster]/[resetDefaultPlayerNames] to tell the two apart
+     *  without clobbering a custom name when switching games. */
+    private fun isDefaultName(player: PlayerState, index: Int): Boolean {
+        val context = getApplication<Application>()
+        return player.name == context.getString(R.string.player_name_default, player.id) ||
+            player.name == context.getString(R.string.team_name_default, index + 1)
     }
 
     fun openHome() {
