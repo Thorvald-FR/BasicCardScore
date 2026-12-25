@@ -1,12 +1,12 @@
-# Basic Flip Score
+# Basic Card Score
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
-<p align="center"><img src="fastlane/metadata/android/fr-FR/images/phoneScreenshots/1.png" alt="Basic Flip Score" width="250"></p>
+<p align="center"><img src="fastlane/metadata/android/fr-FR/images/phoneScreenshots/1.png" alt="Basic Card Score" width="250"></p>
 
-Petite application Android mono-écran pour compter les points du jeu de cartes **Flip 7**.
+Petite application Android mono-écran pour compter les points des jeux de cartes.
 
-*A small single-screen Android app for scoring the **Flip 7** card game (English below).*
+*A small single-screen Android app for scoring card games (English below).*
 
 ## Fonctionnalités
 
@@ -30,11 +30,7 @@ Petite application Android mono-écran pour compter les points du jeu de cartes 
 [<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80">](https://play.google.com/store/apps/details?id=io.github.thorvald_fr.basiccardscore)
 -->
 
-Empreinte SHA-256 du certificat de signature, pour vérifier l'APK téléchargé :
-
-```
-2a51e5addf7fb326ab74a92a38f2268de996a0a90241018b85d5fe03b123b687
-```
+Empreinte SHA-256 du certificat de signature, pour vérifier l'APK téléchargé : *à renseigner ici une fois la première release réellement publiée et signée* (ne pas réutiliser celle de BasicFlipScore, dont c'est un clone — applicationId et clé de signature différents).
 
 Vérification : `apksigner verify --print-certs BasicCardScore-vX.Y.Z.apk` (ligne « certificate SHA-256 digest »).
 
@@ -76,7 +72,7 @@ Voir [`PRIVACY.md`](PRIVACY.md) — en résumé : aucune donnée collectée, auc
 
 Ce projet est distribué sous licence **GNU GPL v3.0 ou ultérieure** — voir [`LICENSE`](LICENSE).
 
-Basic Flip Score est un outil non officiel, sans lien avec l'éditeur ou le détenteur des droits du jeu Flip 7.
+Basic Card Score est un outil non officiel, sans lien avec l'éditeur ou le détenteur des droits d'un jeu de cartes en particulier.
 
 ## Développement assisté par IA
 
@@ -96,9 +92,9 @@ Ces liens n'apparaissent que dans la variante **foss** de l'app (GitHub Releases
 
 ## English
 
-<p align="center"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="Basic Flip Score" width="250"></p>
+<p align="center"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="Basic Card Score" width="250"></p>
 
-A small single-screen Android app for scoring the **Flip 7** card game: editable target score, player list (editable name, running total, round-by-round history that can be corrected after entry), automatic win detection (first player to reach the target) with a sparkle animation and podium, and "new game" that keeps the same players. Players and target score are saved automatically (no other data) and restored on next launch. Light/dark theme follows the system setting. Translated into 9 languages (English, French, Spanish, Portuguese, Hindi, Indonesian, Russian, German, Italian). Fully offline: no data collection, no account, no ads, no in-app purchases, no Google Play Services dependency.
+A small single-screen Android app for scoring card games: editable target score, player list (editable name, running total, round-by-round history that can be corrected after entry), automatic win detection (first player to reach the target) with a sparkle animation and podium, and "new game" that keeps the same players. Players and target score are saved automatically (no other data) and restored on next launch. Light/dark theme follows the system setting. Translated into 9 languages (English, French, Spanish, Portuguese, Hindi, Indonesian, Russian, German, Italian). Fully offline: no data collection, no account, no ads, no in-app purchases, no Google Play Services dependency.
 
 Built with Kotlin and Jetpack Compose (Material3), single Gradle module `:app`.
 
@@ -113,11 +109,7 @@ Built with Kotlin and Jetpack Compose (Material3), single Gradle module `:app`.
 [<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80">](https://play.google.com/store/apps/details?id=io.github.thorvald_fr.basiccardscore)
 -->
 
-Signing certificate SHA-256 fingerprint, to verify the downloaded APK:
-
-```
-2a51e5addf7fb326ab74a92a38f2268de996a0a90241018b85d5fe03b123b687
-```
+Signing certificate SHA-256 fingerprint, to verify the downloaded APK: *to be filled in once a first signed release is actually published* (do not reuse BasicFlipScore's — this project has its own applicationId and signing key).
 
 Verification: `apksigner verify --print-certs BasicCardScore-vX.Y.Z.apk` (the "certificate SHA-256 digest" line).
 
@@ -152,4 +144,4 @@ Issues and pull requests are welcome. The project stays deliberately simple (no 
 
 Licensed under **GNU GPL v3.0 or later** — see [`LICENSE`](LICENSE). Privacy policy: [`PRIVACY.md`](PRIVACY.md) — no data collected, no network permission.
 
-Basic Flip Score is an unofficial tool, not produced, endorsed, or affiliated with the publisher or rights holder of the Flip 7 card game.
+Basic Card Score is an unofficial tool, not produced, endorsed, or affiliated with the publisher or rights holder of any specific card game.

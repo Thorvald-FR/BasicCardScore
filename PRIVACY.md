@@ -2,7 +2,7 @@
 
 Dernière mise à jour : décembre 2026.
 
-**Basic Flip Score ne collecte, ne transmet et ne partage aucune donnée personnelle.**
+**Basic Card Score ne collecte, ne transmet et ne partage aucune donnée personnelle.**
 
 - Aucun compte, aucune authentification.
 - Aucune permission réseau (l'application ne demande pas la permission Internet — voir
@@ -25,7 +25,7 @@ projet.
 
 Last updated: December 2026.
 
-**Basic Flip Score does not collect, transmit, or share any personal data.**
+**Basic Card Score does not collect, transmit, or share any personal data.**
 
 - No account, no authentication.
 - No network permission (the app does not request the Internet permission — see

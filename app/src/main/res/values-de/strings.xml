@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="logo_subtitle">Punktezähler für Flip 7</string>
+    <string name="logo_subtitle">Punktezähler für Kartenspiele</string>
     <string name="target_score_label">Zielpunktzahl</string>
     <string name="rounds_played_label">Gespielte Runden</string>
     <string name="player_name_default">Spieler %1$d</string>

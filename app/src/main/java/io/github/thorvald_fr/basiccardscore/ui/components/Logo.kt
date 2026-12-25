@@ -26,8 +26,8 @@ import io.github.thorvald_fr.basiccardscore.ui.theme.CardTeal
 import io.github.thorvald_fr.basiccardscore.ui.theme.CardYellow
 
 /**
- * Two tilted, overlapping "cards" standing in for a flipped pair, next to the wordmark.
- * No literal numeral glyph is drawn — the motif alone carries the "flip" idea.
+ * Two tilted, overlapping "cards" next to the wordmark — a generic card-game motif, not tied
+ * to any specific game's cards or rules.
  */
 @Composable
 fun AppLogo(modifier: Modifier = Modifier) {

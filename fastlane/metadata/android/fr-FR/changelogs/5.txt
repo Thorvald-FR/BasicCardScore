@@ -1,1 +1,0 @@
-Ajout d'un bouton « Fin de tour », d'un compteur de tours joués et des scores sur le podium. Le gagnant n'est désormais détecté qu'en fin de tour, plus en cours de manche.

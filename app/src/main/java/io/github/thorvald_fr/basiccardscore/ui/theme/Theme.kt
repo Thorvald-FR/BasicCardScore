@@ -83,8 +83,8 @@ private val BasicCardScoreLightColorScheme = lightColorScheme(
 // defaults alike — resolve through the active color scheme instead.
 private val BasicCardScoreTypography = Typography(
     // Used only for the app title next to the logo (Logo.kt). Sized down from the Material
-    // default scale so "Basic Flip Score" (longer than the old "Flip 7") still fits on one
-    // line next to the logo icon and the overflow menu on a 360dp-wide screen.
+    // default scale so "Basic Card Score" still fits on one line next to the logo icon and
+    // the overflow menu on a 360dp-wide screen.
     displayLarge = TextStyle(
         fontWeight = FontWeight.Black,
         fontSize = 22.sp,
