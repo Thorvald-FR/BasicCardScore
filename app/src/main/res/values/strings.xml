@@ -14,6 +14,7 @@
     <string name="new_game">New game</string>
     <string name="end_round">End round</string>
     <string name="winner_banner">%1$s won the game!</string>
+    <string name="winner_banner_tie">Tie: %1$s won the game!</string>
     <string name="points_suffix">pts</string>
     <string name="remove_player">Remove this player</string>
     <string name="menu_open">More options</string>

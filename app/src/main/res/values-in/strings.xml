@@ -8,6 +8,7 @@
     <string name="new_game">Permainan baru</string>
     <string name="end_round">Akhiri ronde</string>
     <string name="winner_banner">%1$s menang!</string>
+    <string name="winner_banner_tie">Seri: %1$s menang!</string>
     <string name="points_suffix">poin</string>
     <string name="remove_player">Hapus pemain ini</string>
     <string name="menu_open">Opsi lainnya</string>

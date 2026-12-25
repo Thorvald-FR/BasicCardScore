@@ -1,6 +1,7 @@
 package io.github.thorvald_fr.basiccardscore.ui
 
 import android.content.Intent
+import android.icu.text.ListFormatter
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -67,18 +68,24 @@ import io.github.thorvald_fr.basiccardscore.R
 import io.github.thorvald_fr.basiccardscore.ui.components.AppLogo
 import io.github.thorvald_fr.basiccardscore.ui.components.SparkleOverlay
 import io.github.thorvald_fr.basiccardscore.ui.components.PlayerRow
+import io.github.thorvald_fr.basiccardscore.ui.games.WinDirection
 import io.github.thorvald_fr.basiccardscore.ui.theme.CardOrange
 import io.github.thorvald_fr.basiccardscore.ui.theme.CardTeal
 import io.github.thorvald_fr.basiccardscore.ui.theme.CardYellow
 import io.github.thorvald_fr.basiccardscore.ui.theme.Ink
+import java.util.Locale
 
 private const val LIBERAPAY_URL = "https://liberapay.com/Thorvald-FR"
 private const val GITHUB_SPONSORS_URL = "https://github.com/sponsors/Thorvald-FR"
 
+/** Locale-aware "Alice, Bob and Charlie" joining, used for the winner banner and podium ties. */
+private fun joinNames(names: List<String>): String =
+    ListFormatter.getInstance(Locale.getDefault()).format(names)
+
 @Composable
 fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
-    val winner = viewModel.winner
-    val isGameOver = winner != null
+    val winners = viewModel.winners
+    val isGameOver = winners.isNotEmpty()
 
     Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         LazyColumn(
@@ -116,10 +123,15 @@ fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
                 }
             }
 
-            if (winner != null) {
+            if (winners.isNotEmpty()) {
                 item {
+                    val bannerText = if (winners.size == 1) {
+                        stringResource(R.string.winner_banner, winners.first().name)
+                    } else {
+                        stringResource(R.string.winner_banner_tie, joinNames(winners.map { it.name }))
+                    }
                     Text(
-                        text = stringResource(R.string.winner_banner, winner.name),
+                        text = bannerText,
                         style = MaterialTheme.typography.headlineMedium,
                         color = MaterialTheme.colorScheme.primary,
                     )
@@ -129,7 +141,7 @@ fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
             items(viewModel.players, key = { it.id }) { player ->
                 PlayerRow(
                     player = player,
-                    isWinner = isGameOver && player === winner,
+                    isWinner = isGameOver && player in winners,
                     isLocked = isGameOver,
                     canRemove = viewModel.players.size > GameViewModel.MIN_PLAYERS,
                     onRemove = { viewModel.removePlayer(player) },
@@ -164,7 +176,10 @@ fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center,
             ) {
-                PodiumCard(players = viewModel.players)
+                PodiumCard(
+                    players = viewModel.players,
+                    winDirection = viewModel.selectedGame?.winDirection ?: WinDirection.HIGHEST,
+                )
             }
         }
     }
@@ -231,7 +246,7 @@ fun LicenseDialog(onDismiss: () -> Unit) {
 
 /** Floating card centered over the screen, holding the end-of-game [Podium]. */
 @Composable
-private fun PodiumCard(players: List<PlayerState>) {
+private fun PodiumCard(players: List<PlayerState>, winDirection: WinDirection) {
     Box(
         modifier = Modifier
             .padding(32.dp)
@@ -240,17 +255,32 @@ private fun PodiumCard(players: List<PlayerState>) {
             .background(MaterialTheme.colorScheme.surface)
             .padding(24.dp),
     ) {
-        Podium(players = players)
+        Podium(players = players, winDirection = winDirection)
     }
 }
 
 /**
  * Top-3 standings by final total, shown once the game is over and there are at least 3 players.
- * Classic podium order left-to-right: 2nd, 1st, 3rd.
+ * Classic podium order left-to-right: 2nd, 1st, 3rd. Ranked by [winDirection] (ascending for a
+ * LOWEST game) rather than always descending. Players tied on the same total share a rank —
+ * grouped into the same step, names joined — rather than being split across two steps.
  */
 @Composable
-private fun Podium(players: List<PlayerState>) {
-    val top3 = players.sortedByDescending { it.total }.take(3)
+private fun Podium(players: List<PlayerState>, winDirection: WinDirection) {
+    val sorted = when (winDirection) {
+        WinDirection.HIGHEST -> players.sortedByDescending { it.total }
+        WinDirection.LOWEST -> players.sortedBy { it.total }
+    }
+    val rankGroups = mutableListOf<List<PlayerState>>()
+    for (player in sorted) {
+        if (rankGroups.isNotEmpty() && rankGroups.last().first().total == player.total) {
+            rankGroups[rankGroups.lastIndex] = rankGroups.last() + player
+        } else {
+            rankGroups.add(listOf(player))
+        }
+    }
+    val top3 = rankGroups.take(3)
+
     val medalColors = listOf(
         MaterialTheme.colorScheme.primary,
         MaterialTheme.colorScheme.secondary,
@@ -265,10 +295,11 @@ private fun Podium(players: List<PlayerState>) {
         verticalAlignment = Alignment.Bottom,
     ) {
         displayOrder.forEach { rankIndex ->
+            val group = top3[rankIndex]
             PodiumStep(
                 rank = rankIndex + 1,
-                name = top3[rankIndex].name,
-                score = top3[rankIndex].total,
+                name = joinNames(group.map { it.name }),
+                score = group.first().total,
                 color = medalColors[rankIndex],
                 height = stepHeights[rankIndex],
                 modifier = Modifier.weight(1f),

@@ -8,6 +8,7 @@
     <string name="new_game">Nova partida</string>
     <string name="end_round">Terminar rodada</string>
     <string name="winner_banner">%1$s venceu a partida!</string>
+    <string name="winner_banner_tie">Empate: %1$s venceram a partida!</string>
     <string name="points_suffix">pts</string>
     <string name="remove_player">Remover este jogador</string>
     <string name="menu_open">Mais opções</string>

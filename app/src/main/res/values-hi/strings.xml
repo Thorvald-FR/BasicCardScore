@@ -8,6 +8,7 @@
     <string name="new_game">नया गेम</string>
     <string name="end_round">राउंड समाप्त करें</string>
     <string name="winner_banner">%1$s ने गेम जीत लिया!</string>
+    <string name="winner_banner_tie">बराबरी: %1$s ने गेम जीत लिया!</string>
     <string name="points_suffix">अंक</string>
     <string name="remove_player">इस खिलाड़ी को हटाएं</string>
     <string name="menu_open">अधिक विकल्प</string>

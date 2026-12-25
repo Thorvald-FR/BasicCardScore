@@ -8,6 +8,7 @@
     <string name="new_game">Новая игра</string>
     <string name="end_round">Завершить раунд</string>
     <string name="winner_banner">%1$s выиграл(а) партию!</string>
+    <string name="winner_banner_tie">Ничья: %1$s выиграли партию!</string>
     <string name="points_suffix">очк</string>
     <string name="remove_player">Удалить этого игрока</string>
     <string name="menu_open">Другие параметры</string>

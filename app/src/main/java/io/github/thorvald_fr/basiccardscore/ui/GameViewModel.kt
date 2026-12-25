@@ -12,6 +12,7 @@ import io.github.thorvald_fr.basiccardscore.R
 import io.github.thorvald_fr.basiccardscore.ui.games.EndCondition
 import io.github.thorvald_fr.basiccardscore.ui.games.GameCatalog
 import io.github.thorvald_fr.basiccardscore.ui.games.GameRules
+import io.github.thorvald_fr.basiccardscore.ui.games.WinDirection
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
@@ -122,15 +123,40 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    val winner: PlayerState?
+    /**
+     * Whether the selected game is over. TARGET games end the round in which any player
+     * reaches or passes the objective, regardless of direction — a LOWEST game ends just as
+     * much "on the threshold" as a HIGHEST one, only [winners] differs. FIXED_ROUNDS games end
+     * once [roundsPlayed] reaches the objective, here read as a round count instead of a score.
+     */
+    val isGameOver: Boolean
         get() {
-            val target = targetScore
-            if (target <= 0) return null
-            return players.firstOrNull { it.total >= target }
+            val game = selectedGame ?: return false
+            val value = targetScore
+            if (value <= 0) return false
+            return when (game.endCondition) {
+                EndCondition.TARGET -> players.any { it.total >= value }
+                EndCondition.FIXED_ROUNDS -> roundsPlayed >= value
+            }
         }
 
-    val isGameOver: Boolean
-        get() = winner != null
+    /**
+     * The game's winners once it is over: the best total for the selected game's
+     * [WinDirection] among *all* players, not necessarily the one whose round crossed the
+     * TARGET threshold. More than one player can come back here — a tie on the best total is a
+     * shared win, never broken by list order (see CLAUDE.md). Empty while the game is still in
+     * progress.
+     */
+    val winners: List<PlayerState>
+        get() {
+            if (!isGameOver) return emptyList()
+            val game = selectedGame ?: return emptyList()
+            val best = when (game.winDirection) {
+                WinDirection.HIGHEST -> players.maxOf { it.total }
+                WinDirection.LOWEST -> players.minOf { it.total }
+            }
+            return players.filter { it.total == best }
+        }
 
     /**
      * Number of rounds completed so far. Derived from the players' round histories (the max,

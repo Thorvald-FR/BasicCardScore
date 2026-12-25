@@ -8,6 +8,7 @@
     <string name="new_game">Neues Spiel</string>
     <string name="end_round">Runde beenden</string>
     <string name="winner_banner">%1$s hat die Partie gewonnen!</string>
+    <string name="winner_banner_tie">Unentschieden: %1$s haben die Partie gewonnen!</string>
     <string name="points_suffix">Pkt</string>
     <string name="remove_player">Diesen Spieler entfernen</string>
     <string name="menu_open">Weitere Optionen</string>

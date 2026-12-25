@@ -8,6 +8,7 @@
     <string name="new_game">Nuova partita</string>
     <string name="end_round">Termina turno</string>
     <string name="winner_banner">%1$s ha vinto la partita!</string>
+    <string name="winner_banner_tie">Pareggio: %1$s hanno vinto la partita!</string>
     <string name="points_suffix">pt</string>
     <string name="remove_player">Rimuovi questo giocatore</string>
     <string name="menu_open">Altre opzioni</string>
