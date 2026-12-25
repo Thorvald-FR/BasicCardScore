@@ -50,7 +50,7 @@ aujourd'hui — pas encore câblée, voir étape 3 ci-dessous) :
   podium cohérent (deux joueurs à la 1ère place). *(Décision qui annule et remplace une réponse
   précédente de l'utilisateur, qui avait d'abord validé un départage par l'ordre de la liste.)*
 
-### Étape 3 — Interface : tout FAIT sauf le mode équipes (ci-dessous)
+### Étape 3 — Interface : FAIT
 Pas de sélecteur de jeu en haut de l'écran de score (c'était le plan initial) — remplacé par un
 **écran d'accueil** séparé, sur demande explicite de l'utilisateur :
 - FAIT : `HomeScreen.kt` liste les 7 jeux groupés par catégorie (titres de catégorie traduits
@@ -82,11 +82,14 @@ Pas de sélecteur de jeu en haut de l'écran de score (c'était le plan initial)
   manches (`PlayerRow` : `RoundChip`/`RoundInputChip`) uniquement quand `allowNegativeScores` est
   vrai pour le jeu sélectionné (`sanitizeScoreInput`, un seul "-" en tête). Testé sur appareil
   réel : Skull King affiche « Manche 1/2 », Skyjo accepte "-12", Flip 7 rejette le "-".
-- RESTE À FAIRE — mode équipes (Belote) : remplacer la liste de joueurs par exactement 2 lignes
-  "équipe" fixes (pas de bouton ajouter/supprimer), chacune avec un nom éditable + un champ libre
-  "membres" (texte descriptif, ex. "Alice & Bob", pas de suivi individuel par joueur) + total +
-  historique de manches saisi par équipe. Validé avec l'utilisateur : texte libre plutôt
-  qu'assignation structurée joueur → équipe.
+- FAIT : mode équipes (Belote) — `GameViewModel.applyTeamsRoster()` ramène la liste à exactement
+  2 entrées en entrant dans un jeu `teamsMode` (garde les 2 premières, noms personnalisés
+  préservés ; un nom encore par défaut est rebaptisé "Équipe 1"/"Équipe 2"). Pas de bouton
+  ajouter/supprimer (addPlayer() no-op en mode équipes, bouton masqué ; suppression déjà masquée
+  d'elle-même par `canRemove`). Chaque ligne a en plus un champ libre "membres" (`PlayerState
+  .members`, ex. "Alice et Bob", texte descriptif non structuré, persisté dans DataStore comme
+  les noms). Testé sur appareil réel : entrée dans Belote depuis un jeu à 3 joueurs (ramené à 2,
+  noms/membres conservés), scores et victoire d'équipe corrects, persistance après redémarrage.
 
 ### Étape 4 — Marques et textes : PAS COMMENCÉ
 Écran/dialogue "À propos" (même style que le dialogue de licence existant) : mention non-
