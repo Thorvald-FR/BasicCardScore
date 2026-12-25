@@ -118,9 +118,41 @@ Texte traduit dans les 9 langues (noms de jeux et d'éditeurs non traduits, comm
 Testé sur appareil réel : le dialogue s'ouvre depuis le menu ⋮ de l'accueil, affiche le texte
 correctement (défilement si besoin) et se ferme avec "Fermer".
 
-### Étape 5 — Vérifications : PAS COMMENCÉ
-Tests unitaires purs Kotlin (pas de dépendance Android) du moteur de règles : fin de partie +
-gagnant pour les 7 jeux, cas d'égalité (ex aequo), scores négatifs, mode équipes.
-`./gradlew.bat assembleFossRelease assemblePlayRelease testFossDebugUnitTest` doivent passer.
-Récapitulatif final + liste des captures d'écran à refaire pour le store (l'écran d'accueil change
-la première impression de l'app).
+### Étape 5 — Vérifications : FAIT
+Logique de fin de partie/gagnant extraite de `GameViewModel` vers un nouvel objet pur
+`RulesEngine` (`ui/games/GameRules.kt`) qui n'opère que sur des totaux (`List<Int>`), le nombre de
+manches jouées et un `GameRules` — aucune dépendance Android/Compose. `GameViewModel.isGameOver`/
+`.winners` délèguent désormais à `RulesEngine` (comportement inchangé). `RulesEngineTest.kt`
+(`app/src/test`, JUnit pur) : 17 tests couvrant fin de partie + gagnant pour les 7 jeux, égalité
+(victoire partagée), scores négatifs (Skyjo, Skull King), mode équipes (Belote, 2 totaux), et les
+cas limites (objectif non défini, partie en cours, aucun joueur). `./gradlew.bat
+assembleFossRelease assemblePlayRelease testFossDebugUnitTest` passent (R8 minifyEnabled inclus).
+Modification touchant la détection de victoire → vérifiée sur appareil réel après refactor
+(Flip 7, égalité 205/205 → bannière « Égalité : ... gagnent la partie ! », comportement identique
+à avant le refactor).
+
+**Récapitulatif final — les 5 étapes du plan multi-jeux sont terminées** : renommage (étape 1),
+modèle `GameRules`/`GameCatalog` + règle de victoire généralisée (étape 2), écran d'accueil +
+navigation + affichage par jeu (Manche X/N, scores négatifs) + mode équipes (étape 3), dialogue
+"À propos" avec marques vérifiées (étape 4), moteur de règles extrait et testé (étape 5). L'app
+gère maintenant réellement 7 jeux de cartes différents, plus seulement Flip 7 comme à l'origine
+du clonage depuis BasicFlipScore (voir « Origine et état actuel » dans `CLAUDE.md` — cette note
+devrait être mise à jour/retirée puisqu'elle ne décrit plus l'état actuel).
+
+**Captures d'écran du store à refaire (`fastlane/metadata/android/{en-US,fr-FR}/images/`)** :
+les 4 `phoneScreenshots/{1,2,3,4}.png` actuels (identiques dans les deux langues) et sans doute
+`featureGraphic.png` sont **entièrement obsolètes** — ce sont encore des captures de
+*BasicFlipScore* d'avant le clonage : nom affiché "Basic Flip Score", sous-titre "score counter
+for Flip 7", aucun écran d'accueil (l'app ouvrait directement sur un score à 4 joueurs nommés
+Pierre/Paul/Jacques/Luc), texte de victoire au singulier ("Paul won the game!", pas de gestion de
+l'égalité), bouton "New game" non localisé. Aucun rapport avec l'app multi-jeux actuelle. À
+refaire entièrement, en couvrant au minimum :
+1. L'écran d'accueil (`HomeScreen`) groupé par catégorie — c'est la toute première chose vue à
+   l'ouverture maintenant, ça doit être la première capture.
+2. Un écran de score TARGET classique (ex. Flip 7 ou Skyjo) en cours de partie.
+3. Un écran de score FIXED_ROUNDS affichant "Manche X/N" (ex. Skull King ou Papayoo).
+4. L'écran de victoire avec le podium (3+ joueurs) et les paillettes.
+5. Éventuellement le mode équipes (Belote, champ "membres") et/ou le dialogue "À propos", si une
+   5e/6e capture est possible côté store.
+Pas fait dans cette session (travail de design/mise en page marketing, pas une vérification de
+règles) — à traiter comme une tâche à part sur demande explicite de l'utilisateur.
