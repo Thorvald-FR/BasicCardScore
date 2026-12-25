@@ -49,12 +49,19 @@ import io.github.thorvald_fr.basiccardscore.ui.RoundEntry
 import io.github.thorvald_fr.basiccardscore.ui.theme.Ink
 import io.github.thorvald_fr.basiccardscore.ui.theme.RoundColors
 
+/** Keeps digits and, when [allowNegative], a single leading "-" — never a sign in the middle. */
+private fun sanitizeScoreInput(raw: String, allowNegative: Boolean, maxDigits: Int = Int.MAX_VALUE): String {
+    val digits = raw.filter { it.isDigit() }.take(maxDigits)
+    return if (allowNegative && raw.startsWith("-")) "-$digits" else digits
+}
+
 @Composable
 fun PlayerRow(
     player: PlayerState,
     isWinner: Boolean,
     isLocked: Boolean,
     canRemove: Boolean,
+    allowNegativeScores: Boolean,
     onRemove: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -110,6 +117,7 @@ fun PlayerRow(
             RoundHistoryBar(
                 player = player,
                 enabled = !isLocked,
+                allowNegativeScores = allowNegativeScores,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -120,6 +128,7 @@ fun PlayerRow(
 private fun RoundHistoryBar(
     player: PlayerState,
     enabled: Boolean,
+    allowNegativeScores: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
@@ -139,13 +148,16 @@ private fun RoundHistoryBar(
                 entry = entry,
                 color = RoundColors[index % RoundColors.size],
                 enabled = enabled,
+                allowNegativeScores = allowNegativeScores,
             )
         }
         if (enabled) {
             item {
                 RoundInputChip(
                     value = player.pendingInput,
-                    onValueChange = { player.pendingInput = it.filter { c -> c.isDigit() } },
+                    onValueChange = {
+                        player.pendingInput = sanitizeScoreInput(it, allowNegativeScores)
+                    },
                 )
             }
         }
@@ -158,7 +170,7 @@ private fun RoundHistoryBar(
  * game is over, same as every other input in [PlayerRow].
  */
 @Composable
-private fun RoundChip(entry: RoundEntry, color: Color, enabled: Boolean) {
+private fun RoundChip(entry: RoundEntry, color: Color, enabled: Boolean, allowNegativeScores: Boolean) {
     val dimmedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
     Box(
         modifier = Modifier
@@ -171,7 +183,7 @@ private fun RoundChip(entry: RoundEntry, color: Color, enabled: Boolean) {
             CompositionLocalProvider(LocalContentColor provides Ink) {
                 BasicTextField(
                     value = entry.text,
-                    onValueChange = { entry.text = it.filter { c -> c.isDigit() }.take(3) },
+                    onValueChange = { entry.text = sanitizeScoreInput(it, allowNegativeScores, maxDigits = 3) },
                     singleLine = true,
                     textStyle = TextStyle(
                         color = Ink,

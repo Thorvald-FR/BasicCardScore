@@ -3,6 +3,8 @@
     <string name="logo_subtitle">contador de puntos para juegos de cartas</string>
     <string name="target_score_label">Puntuación objetivo</string>
     <string name="rounds_played_label">Rondas jugadas</string>
+    <string name="rounds_count_label">Número de rondas</string>
+    <string name="round_progress_label">Ronda %1$d/%2$d</string>
     <string name="player_name_default">Jugador %1$d</string>
     <string name="add_player">Añadir jugador</string>
     <string name="new_game">Nueva partida</string>

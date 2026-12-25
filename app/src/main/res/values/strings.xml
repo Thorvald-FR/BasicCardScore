@@ -9,6 +9,8 @@
     <string name="logo_subtitle">score counter for card games</string>
     <string name="target_score_label">Target score</string>
     <string name="rounds_played_label">Rounds played</string>
+    <string name="rounds_count_label">Number of rounds</string>
+    <string name="round_progress_label">Round %1$d/%2$d</string>
     <string name="player_name_default">Player %1$d</string>
     <string name="add_player">Add a player</string>
     <string name="new_game">New game</string>

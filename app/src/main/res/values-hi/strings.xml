@@ -3,6 +3,8 @@
     <string name="logo_subtitle">कार्ड गेम के लिए स्कोर काउंटर</string>
     <string name="target_score_label">लक्ष्य स्कोर</string>
     <string name="rounds_played_label">खेले गए राउंड</string>
+    <string name="rounds_count_label">राउंड की संख्या</string>
+    <string name="round_progress_label">राउंड %1$d/%2$d</string>
     <string name="player_name_default">खिलाड़ी %1$d</string>
     <string name="add_player">खिलाड़ी जोड़ें</string>
     <string name="new_game">नया गेम</string>

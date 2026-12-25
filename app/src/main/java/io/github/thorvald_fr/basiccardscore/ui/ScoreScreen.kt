@@ -68,6 +68,7 @@ import io.github.thorvald_fr.basiccardscore.R
 import io.github.thorvald_fr.basiccardscore.ui.components.AppLogo
 import io.github.thorvald_fr.basiccardscore.ui.components.SparkleOverlay
 import io.github.thorvald_fr.basiccardscore.ui.components.PlayerRow
+import io.github.thorvald_fr.basiccardscore.ui.games.EndCondition
 import io.github.thorvald_fr.basiccardscore.ui.games.WinDirection
 import io.github.thorvald_fr.basiccardscore.ui.theme.CardOrange
 import io.github.thorvald_fr.basiccardscore.ui.theme.CardTeal
@@ -113,13 +114,31 @@ fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
             }
 
             item {
-                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                val game = viewModel.selectedGame
+                val roundsPlayed = viewModel.roundsPlayed
+                if (game?.endCondition == EndCondition.FIXED_ROUNDS) {
+                    val totalRounds = viewModel.targetScore
+                    val label = if (roundsPlayed > 0 && totalRounds > 0) {
+                        stringResource(R.string.round_progress_label, roundsPlayed, totalRounds)
+                    } else {
+                        stringResource(R.string.rounds_count_label)
+                    }
                     TargetScoreField(
+                        label = label,
                         viewModel = viewModel,
                         locked = isGameOver,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.fillMaxWidth(),
                     )
-                    RoundsPlayedIndicator(count = viewModel.roundsPlayed)
+                } else {
+                    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                        TargetScoreField(
+                            label = stringResource(R.string.target_score_label),
+                            viewModel = viewModel,
+                            locked = isGameOver,
+                            modifier = Modifier.weight(1f),
+                        )
+                        RoundsPlayedIndicator(count = roundsPlayed)
+                    }
                 }
             }
 
@@ -144,6 +163,7 @@ fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
                     isWinner = isGameOver && player in winners,
                     isLocked = isGameOver,
                     canRemove = viewModel.players.size > GameViewModel.MIN_PLAYERS,
+                    allowNegativeScores = viewModel.selectedGame?.allowNegativeScores ?: false,
                     onRemove = { viewModel.removePlayer(player) },
                 )
             }
@@ -366,12 +386,12 @@ private fun RoundsPlayedIndicator(count: Int) {
 }
 
 @Composable
-private fun TargetScoreField(viewModel: GameViewModel, locked: Boolean, modifier: Modifier = Modifier) {
+private fun TargetScoreField(label: String, viewModel: GameViewModel, locked: Boolean, modifier: Modifier = Modifier) {
     val accentColor = MaterialTheme.colorScheme.primary
     val dividerColor = MaterialTheme.colorScheme.outlineVariant
     Column(modifier = modifier) {
         Text(
-            text = stringResource(R.string.target_score_label),
+            text = label,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

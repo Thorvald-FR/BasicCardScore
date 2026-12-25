@@ -3,6 +3,8 @@
     <string name="logo_subtitle">compteur de points pour jeux de cartes</string>
     <string name="target_score_label">Objectif de points</string>
     <string name="rounds_played_label">Tours joués</string>
+    <string name="rounds_count_label">Nombre de manches</string>
+    <string name="round_progress_label">Manche %1$d/%2$d</string>
     <string name="player_name_default">Joueur %1$d</string>
     <string name="add_player">Ajouter un joueur</string>
     <string name="new_game">Nouvelle partie</string>
