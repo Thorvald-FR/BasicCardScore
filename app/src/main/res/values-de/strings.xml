@@ -4,10 +4,11 @@
     <string name="target_score_label">Zielpunktzahl</string>
     <string name="rounds_played_label">Gespielte Runden</string>
     <string name="rounds_count_label">Anzahl der Runden</string>
-    <string name="round_progress_label">Runde %1$d/%2$d</string>
     <string name="player_name_default">Spieler %1$d</string>
     <string name="team_name_default">Team %1$d</string>
     <string name="team_members_hint">Mitglieder (z. B. Alice und Bob)</string>
+    <string name="belote_hint">Kreuzen Sie das Kästchen unter dem Rundenergebnis an, wenn dieses Team Belote hatte (+20 Punkte).</string>
+    <string name="belote_checkbox_description">Hatte Belote (+20 Punkte)</string>
     <string name="add_player">Spieler hinzufügen</string>
     <string name="new_game">Neues Spiel</string>
     <string name="end_round">Runde beenden</string>

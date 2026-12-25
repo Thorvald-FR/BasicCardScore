@@ -4,10 +4,11 @@
     <string name="target_score_label">Punteggio obiettivo</string>
     <string name="rounds_played_label">Turni giocati</string>
     <string name="rounds_count_label">Numero di turni</string>
-    <string name="round_progress_label">Turno %1$d/%2$d</string>
     <string name="player_name_default">Giocatore %1$d</string>
     <string name="team_name_default">Squadra %1$d</string>
     <string name="team_members_hint">Membri (es. Alice e Bob)</string>
+    <string name="belote_hint">Seleziona la casella sotto il punteggio di un turno se quella squadra ha fatto belote (+20 punti).</string>
+    <string name="belote_checkbox_description">Ha fatto belote (+20 punti)</string>
     <string name="add_player">Aggiungi giocatore</string>
     <string name="new_game">Nuova partita</string>
     <string name="end_round">Termina turno</string>

@@ -4,10 +4,11 @@
     <string name="target_score_label">Skor target</string>
     <string name="rounds_played_label">Ronde dimainkan</string>
     <string name="rounds_count_label">Jumlah ronde</string>
-    <string name="round_progress_label">Ronde %1$d/%2$d</string>
     <string name="player_name_default">Pemain %1$d</string>
     <string name="team_name_default">Tim %1$d</string>
     <string name="team_members_hint">Anggota (mis. Alice dan Bob)</string>
+    <string name="belote_hint">Centang kotak di bawah skor suatu ronde jika tim tersebut memiliki belote (+20 poin).</string>
+    <string name="belote_checkbox_description">Memiliki belote (+20 poin)</string>
     <string name="add_player">Tambah pemain</string>
     <string name="new_game">Permainan baru</string>
     <string name="end_round">Akhiri ronde</string>

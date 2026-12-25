@@ -35,6 +35,14 @@ data class GameRules(
     val defaultRounds: Int = 0,
     val allowNegativeScores: Boolean = false,
     val teamsMode: Boolean = false,
+    /** Entering one team's round score auto-computes the other's, so the two sum to 162 — or to
+     *  252 if the entered score is itself 252 (a "capot", one side takes every trick). Only
+     *  meaningful when [teamsMode] is true (Belote). */
+    val autoComputeSecondScore: Boolean = false,
+    /** Each round, one team may be marked as having declared "belote" (holding king + queen of
+     *  trumps), worth +20 points added on top of its entered score — mutually exclusive between
+     *  the two teams in the same round. Only meaningful when [teamsMode] is true (Belote). */
+    val hasBeloteBonus: Boolean = false,
 )
 
 object GameCatalog {
@@ -97,6 +105,8 @@ object GameCatalog {
             endCondition = EndCondition.TARGET,
             defaultTarget = 1000,
             teamsMode = true,
+            autoComputeSecondScore = true,
+            hasBeloteBonus = true,
         ),
     )
 

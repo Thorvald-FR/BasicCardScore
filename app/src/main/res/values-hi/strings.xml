@@ -4,10 +4,11 @@
     <string name="target_score_label">लक्ष्य स्कोर</string>
     <string name="rounds_played_label">खेले गए राउंड</string>
     <string name="rounds_count_label">राउंड की संख्या</string>
-    <string name="round_progress_label">राउंड %1$d/%2$d</string>
     <string name="player_name_default">खिलाड़ी %1$d</string>
     <string name="team_name_default">टीम %1$d</string>
     <string name="team_members_hint">सदस्य (जैसे, एलिस और बॉब)</string>
+    <string name="belote_hint">यदि उस टीम ने बेलोट किया है तो किसी दौर के स्कोर के नीचे वाला बॉक्स चेक करें (+20 अंक)।</string>
+    <string name="belote_checkbox_description">बेलोट किया (+20 अंक)</string>
     <string name="add_player">खिलाड़ी जोड़ें</string>
     <string name="new_game">नया गेम</string>
     <string name="end_round">राउंड समाप्त करें</string>

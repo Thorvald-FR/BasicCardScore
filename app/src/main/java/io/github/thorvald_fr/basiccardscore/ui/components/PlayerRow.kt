@@ -1,6 +1,8 @@
 package io.github.thorvald_fr.basiccardscore.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,6 +38,8 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -63,7 +67,12 @@ fun PlayerRow(
     canRemove: Boolean,
     allowNegativeScores: Boolean,
     showMembersField: Boolean,
+    hasBeloteBonus: Boolean,
     onRemove: () -> Unit,
+    onPendingScoreChange: (String) -> Unit,
+    onRoundScoreChange: (Int, String) -> Unit,
+    onPendingBeloteToggle: () -> Unit,
+    onRoundBeloteToggle: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val nameColor = when {
@@ -101,6 +110,14 @@ fun PlayerRow(
         if (showMembersField) {
             MembersField(player = player, isLocked = isLocked)
         }
+        if (hasBeloteBonus) {
+            Text(
+                text = stringResource(R.string.belote_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 4.dp),
+            )
+        }
         Spacer(modifier = Modifier.padding(top = 6.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -122,6 +139,11 @@ fun PlayerRow(
                 player = player,
                 enabled = !isLocked,
                 allowNegativeScores = allowNegativeScores,
+                hasBeloteBonus = hasBeloteBonus,
+                onPendingScoreChange = onPendingScoreChange,
+                onRoundScoreChange = onRoundScoreChange,
+                onPendingBeloteToggle = onPendingBeloteToggle,
+                onRoundBeloteToggle = onRoundBeloteToggle,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -162,6 +184,11 @@ private fun RoundHistoryBar(
     player: PlayerState,
     enabled: Boolean,
     allowNegativeScores: Boolean,
+    hasBeloteBonus: Boolean,
+    onPendingScoreChange: (String) -> Unit,
+    onRoundScoreChange: (Int, String) -> Unit,
+    onPendingBeloteToggle: () -> Unit,
+    onRoundBeloteToggle: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
@@ -177,21 +204,38 @@ private fun RoundHistoryBar(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         itemsIndexed(player.rounds) { index, entry ->
-            RoundChip(
-                entry = entry,
-                color = RoundColors[index % RoundColors.size],
-                enabled = enabled,
-                allowNegativeScores = allowNegativeScores,
-            )
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                RoundChip(
+                    entry = entry,
+                    color = RoundColors[index % RoundColors.size],
+                    enabled = enabled,
+                    allowNegativeScores = allowNegativeScores,
+                    onValueChange = { onRoundScoreChange(index, it) },
+                )
+                if (hasBeloteBonus) {
+                    BeloteToggle(
+                        checked = entry.hasBelote,
+                        enabled = enabled,
+                        onToggle = { onRoundBeloteToggle(index) },
+                    )
+                }
+            }
         }
         if (enabled) {
             item {
-                RoundInputChip(
-                    value = player.pendingInput,
-                    onValueChange = {
-                        player.pendingInput = sanitizeScoreInput(it, allowNegativeScores)
-                    },
-                )
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    RoundInputChip(
+                        value = player.pendingInput,
+                        onValueChange = { onPendingScoreChange(sanitizeScoreInput(it, allowNegativeScores)) },
+                    )
+                    if (hasBeloteBonus) {
+                        BeloteToggle(
+                            checked = player.pendingBelote,
+                            enabled = true,
+                            onToggle = onPendingBeloteToggle,
+                        )
+                    }
+                }
             }
         }
     }
@@ -203,7 +247,13 @@ private fun RoundHistoryBar(
  * game is over, same as every other input in [PlayerRow].
  */
 @Composable
-private fun RoundChip(entry: RoundEntry, color: Color, enabled: Boolean, allowNegativeScores: Boolean) {
+private fun RoundChip(
+    entry: RoundEntry,
+    color: Color,
+    enabled: Boolean,
+    allowNegativeScores: Boolean,
+    onValueChange: (String) -> Unit,
+) {
     val dimmedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
     Box(
         modifier = Modifier
@@ -216,7 +266,7 @@ private fun RoundChip(entry: RoundEntry, color: Color, enabled: Boolean, allowNe
             CompositionLocalProvider(LocalContentColor provides Ink) {
                 BasicTextField(
                     value = entry.text,
-                    onValueChange = { entry.text = sanitizeScoreInput(it, allowNegativeScores, maxDigits = 3) },
+                    onValueChange = { onValueChange(sanitizeScoreInput(it, allowNegativeScores, maxDigits = 3)) },
                     singleLine = true,
                     textStyle = TextStyle(
                         color = Ink,
@@ -237,6 +287,39 @@ private fun RoundChip(entry: RoundEntry, color: Color, enabled: Boolean, allowNe
                 text = entry.text,
                 style = MaterialTheme.typography.labelLarge,
                 color = dimmedTextColor,
+            )
+        }
+    }
+}
+
+/**
+ * Small checkbox-like toggle for a round's "belote" bonus (see [GameRules.hasBeloteBonus]),
+ * shown under a [RoundChip]/[RoundInputChip]. No material Checkbox (its minimum touch target is
+ * wider than the 36dp chip it sits under) — a plain clickable box instead, same aesthetic as the
+ * app's other hand-built chips.
+ */
+@Composable
+private fun BeloteToggle(checked: Boolean, enabled: Boolean, onToggle: () -> Unit) {
+    val borderColor = MaterialTheme.colorScheme.outlineVariant
+    val fillColor = MaterialTheme.colorScheme.primary
+    val description = stringResource(R.string.belote_checkbox_description)
+    Box(
+        modifier = Modifier
+            .padding(top = 4.dp)
+            .size(20.dp)
+            .clip(RoundedCornerShape(4.dp))
+            .then(if (enabled) Modifier.clickable(onClick = onToggle) else Modifier)
+            .background(if (checked) fillColor else Color.Transparent)
+            .border(width = 1.5.dp, color = borderColor, shape = RoundedCornerShape(4.dp))
+            .semantics { contentDescription = description },
+        contentAlignment = Alignment.Center,
+    ) {
+        if (checked) {
+            Text(
+                text = "\u2713",
+                color = Ink,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
             )
         }
     }

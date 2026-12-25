@@ -17,20 +17,30 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
 
-/** A single round's score, editable in place (e.g. to fix a typo) via its own text state. */
-class RoundEntry(initial: Int) {
+/** Points added to a round's score when a team declared "belote" (see [GameRules.hasBeloteBonus]). */
+private const val BELOTE_BONUS = 20
+
+/** A single round's score, editable in place (e.g. to fix a typo) via its own text state.
+ *  [hasBelote] (see [GameRules.hasBeloteBonus]) adds a +20 point bonus on top of [text] — a side
+ *  bonus independent of [text] itself, which is what [GameViewModel]'s complementary-score
+ *  computation for Belote reads and writes. */
+class RoundEntry(initial: Int, initialBelote: Boolean = false) {
     var text by mutableStateOf(initial.toString())
-    val value: Int get() = text.toIntOrNull() ?: 0
+    var hasBelote by mutableStateOf(initialBelote)
+    val value: Int get() = (text.toIntOrNull() ?: 0) + if (hasBelote) BELOTE_BONUS else 0
 }
 
 /** One player's name, running total and round-by-round history. [members] is only shown/edited
  *  for a teams-mode game (see [GameRules.teamsMode]) — a free-text description of who's on the
- *  team (e.g. "Alice & Bob"), not a structured per-player assignment. */
+ *  team (e.g. "Alice & Bob"), not a structured per-player assignment. [pendingBelote] mirrors
+ *  [RoundEntry.hasBelote] for the round still in progress, committed into the new entry by
+ *  [GameViewModel.endRound]. */
 class PlayerState(val id: Int, initialName: String) {
     var name by mutableStateOf(initialName)
     var members by mutableStateOf("")
     val rounds = mutableStateListOf<RoundEntry>()
     var pendingInput by mutableStateOf("")
+    var pendingBelote by mutableStateOf(false)
     val total: Int get() = rounds.sumOf { it.value }
 }
 
@@ -174,12 +184,29 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val id = nextId++
         val playerName = name ?: getApplication<Application>().getString(R.string.player_name_default, id)
         players.add(PlayerState(id, playerName))
+        syncDynamicRoundsTarget()
     }
 
     fun removePlayer(player: PlayerState) {
         if (isGameOver) return
         if (players.size <= MIN_PLAYERS) return
         players.remove(player)
+        syncDynamicRoundsTarget()
+    }
+
+    /**
+     * Keeps the rounds target in sync with the live player count for a game whose round count is
+     * "as many as there are players" (see [GameRules.defaultRounds] == 0, e.g. Papayoo) — called
+     * whenever the roster or [roundsPlayed] changes. Never lets the target drop below rounds
+     * already played, so removing a player mid-game can't retroactively end it on a target the
+     * game had already passed before the removal. A no-op for every other game, whose rounds
+     * target is only ever set once on selection (see [applySelectGame]) and stays user-editable.
+     */
+    private fun syncDynamicRoundsTarget() {
+        val game = selectedGame ?: return
+        if (game.endCondition == EndCondition.FIXED_ROUNDS && game.defaultRounds == 0) {
+            targetScoreInput = maxOf(players.size, roundsPlayed).toString()
+        }
     }
 
     /**
@@ -195,18 +222,75 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         if (isGameOver) return
         players.forEach { player ->
             val value = player.pendingInput.trim().toIntOrNull() ?: 0
-            player.rounds.add(RoundEntry(value))
+            player.rounds.add(RoundEntry(value, player.pendingBelote))
             player.pendingInput = ""
+            player.pendingBelote = false
         }
         gameInProgress = true
+        syncDynamicRoundsTarget()
     }
 
     fun startNewGame() {
         players.forEach {
             it.rounds.clear()
             it.pendingInput = ""
+            it.pendingBelote = false
         }
         gameInProgress = false
+        syncDynamicRoundsTarget()
+    }
+
+    /**
+     * Sets [player]'s pending round score to [sanitizedValue] (already sanitized by the caller —
+     * see `sanitizeScoreInput` in PlayerRow.kt). For a Belote-style game (see
+     * [GameRules.autoComputeSecondScore]) this also recomputes the other team's pending score so
+     * the two sum to 162 — or to 252 if [sanitizedValue] is itself 252 (a "capot": the entering
+     * team takes every trick, the other scores 0) — so only one of the two ever needs to be typed.
+     */
+    fun setPendingScore(player: PlayerState, sanitizedValue: String) {
+        player.pendingInput = sanitizedValue
+        complementaryTeammate(player)?.pendingInput = complementaryValue(sanitizedValue)
+    }
+
+    /** As [setPendingScore], but for an already-committed round (in-place correction) at
+     *  [roundIndex] rather than the one still in progress. */
+    fun setRoundScore(player: PlayerState, roundIndex: Int, sanitizedValue: String) {
+        player.rounds.getOrNull(roundIndex)?.text = sanitizedValue
+        complementaryTeammate(player)?.rounds?.getOrNull(roundIndex)?.text = complementaryValue(sanitizedValue)
+    }
+
+    /** Toggles [player]'s pending "belote" bonus (see [GameRules.hasBeloteBonus]) for the round
+     *  still in progress, unchecking every other player's — only one team can have it per round. */
+    fun setPendingBelote(player: PlayerState, checked: Boolean) {
+        player.pendingBelote = checked
+        if (checked) {
+            players.filter { it !== player }.forEach { it.pendingBelote = false }
+        }
+    }
+
+    /** As [setPendingBelote], but for an already-committed round at [roundIndex]. */
+    fun setRoundBelote(player: PlayerState, roundIndex: Int, checked: Boolean) {
+        player.rounds.getOrNull(roundIndex)?.hasBelote = checked
+        if (checked) {
+            players.filter { it !== player }.forEach { it.rounds.getOrNull(roundIndex)?.hasBelote = false }
+        }
+    }
+
+    /** The other player in a 2-entry Belote-style game (see [GameRules.autoComputeSecondScore]) —
+     *  null for every other game, or if the roster isn't exactly 2 (shouldn't happen for a
+     *  teamsMode game, see [applyTeamsRoster], but guards against it anyway). */
+    private fun complementaryTeammate(player: PlayerState): PlayerState? {
+        if (selectedGame?.autoComputeSecondScore != true || players.size != 2) return null
+        return players.firstOrNull { it !== player }
+    }
+
+    /** The complementary Belote score for an entered raw trick score: the two teams' raw scores
+     *  (before any belote bonus) sum to 162 normally, or to 252 if [entered] is itself 252 (a
+     *  "capot"). Blank if [entered] isn't a number, clearing the other team's score too. */
+    private fun complementaryValue(entered: String): String {
+        val value = entered.toIntOrNull() ?: return ""
+        val total = if (value == 252) 252 else 162
+        return (total - value).toString()
     }
 
     /**

@@ -4,10 +4,11 @@
     <string name="target_score_label">Целевой счёт</string>
     <string name="rounds_played_label">Сыграно раундов</string>
     <string name="rounds_count_label">Количество раундов</string>
-    <string name="round_progress_label">Раунд %1$d/%2$d</string>
     <string name="player_name_default">Игрок %1$d</string>
     <string name="team_name_default">Команда %1$d</string>
     <string name="team_members_hint">Участники (напр. Алиса и Боб)</string>
+    <string name="belote_hint">Отметьте галочку под счётом раунда, если эта команда объявила белот (+20 очков).</string>
+    <string name="belote_checkbox_description">Объявлен белот (+20 очков)</string>
     <string name="add_player">Добавить игрока</string>
     <string name="new_game">Новая игра</string>
     <string name="end_round">Завершить раунд</string>

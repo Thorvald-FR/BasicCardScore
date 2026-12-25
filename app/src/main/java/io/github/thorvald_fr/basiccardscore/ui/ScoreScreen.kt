@@ -126,18 +126,20 @@ fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
                         )
                     }
                     if (game?.endCondition == EndCondition.FIXED_ROUNDS) {
-                        val totalRounds = viewModel.targetScore
-                        val label = if (roundsPlayed > 0 && totalRounds > 0) {
-                            stringResource(R.string.round_progress_label, roundsPlayed, totalRounds)
-                        } else {
-                            stringResource(R.string.rounds_count_label)
+                        // A rounds count of 0 means "as many rounds as there are players" (e.g.
+                        // Papayoo, see GameRules.defaultRounds) — kept in sync automatically by
+                        // GameViewModel.syncDynamicRoundsTarget, so it's locked here rather than
+                        // user-editable.
+                        val isDynamicRounds = game.defaultRounds == 0
+                        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                            TargetScoreField(
+                                label = stringResource(R.string.rounds_count_label),
+                                viewModel = viewModel,
+                                locked = isGameOver || isDynamicRounds,
+                                modifier = Modifier.weight(1f),
+                            )
+                            RoundsPlayedIndicator(count = roundsPlayed)
                         }
-                        TargetScoreField(
-                            label = label,
-                            viewModel = viewModel,
-                            locked = isGameOver,
-                            modifier = Modifier.fillMaxWidth(),
-                        )
                     } else {
                         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
                             TargetScoreField(
@@ -175,7 +177,15 @@ fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
                     canRemove = viewModel.players.size > GameViewModel.MIN_PLAYERS,
                     allowNegativeScores = viewModel.selectedGame?.allowNegativeScores ?: false,
                     showMembersField = viewModel.selectedGame?.teamsMode == true,
+                    hasBeloteBonus = viewModel.selectedGame?.hasBeloteBonus == true,
                     onRemove = { viewModel.removePlayer(player) },
+                    onPendingScoreChange = { viewModel.setPendingScore(player, it) },
+                    onRoundScoreChange = { index, value -> viewModel.setRoundScore(player, index, value) },
+                    onPendingBeloteToggle = { viewModel.setPendingBelote(player, !player.pendingBelote) },
+                    onRoundBeloteToggle = { index ->
+                        val checked = player.rounds.getOrNull(index)?.hasBelote ?: false
+                        viewModel.setRoundBelote(player, index, !checked)
+                    },
                 )
             }
 
