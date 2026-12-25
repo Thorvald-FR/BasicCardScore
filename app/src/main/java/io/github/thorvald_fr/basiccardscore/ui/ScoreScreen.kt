@@ -116,28 +116,38 @@ fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
             item {
                 val game = viewModel.selectedGame
                 val roundsPlayed = viewModel.roundsPlayed
-                if (game?.endCondition == EndCondition.FIXED_ROUNDS) {
-                    val totalRounds = viewModel.targetScore
-                    val label = if (roundsPlayed > 0 && totalRounds > 0) {
-                        stringResource(R.string.round_progress_label, roundsPlayed, totalRounds)
-                    } else {
-                        stringResource(R.string.rounds_count_label)
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    if (game != null) {
+                        Text(
+                            text = game.displayName,
+                            style = MaterialTheme.typography.titleLarge,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            modifier = Modifier.padding(bottom = 8.dp),
+                        )
                     }
-                    TargetScoreField(
-                        label = label,
-                        viewModel = viewModel,
-                        locked = isGameOver,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                } else {
-                    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                    if (game?.endCondition == EndCondition.FIXED_ROUNDS) {
+                        val totalRounds = viewModel.targetScore
+                        val label = if (roundsPlayed > 0 && totalRounds > 0) {
+                            stringResource(R.string.round_progress_label, roundsPlayed, totalRounds)
+                        } else {
+                            stringResource(R.string.rounds_count_label)
+                        }
                         TargetScoreField(
-                            label = stringResource(R.string.target_score_label),
+                            label = label,
                             viewModel = viewModel,
                             locked = isGameOver,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.fillMaxWidth(),
                         )
-                        RoundsPlayedIndicator(count = roundsPlayed)
+                    } else {
+                        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                            TargetScoreField(
+                                label = stringResource(R.string.target_score_label),
+                                viewModel = viewModel,
+                                locked = isGameOver,
+                                modifier = Modifier.weight(1f),
+                            )
+                            RoundsPlayedIndicator(count = roundsPlayed)
+                        }
                     }
                 }
             }
