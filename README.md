@@ -4,20 +4,34 @@
 
 <p align="center"><img src="fastlane/metadata/android/fr-FR/images/phoneScreenshots/1.png" alt="Basic Card Score" width="250"></p>
 
-Petite application Android mono-écran pour compter les points des jeux de cartes.
+Application Android pour compter les points de plusieurs jeux de cartes.
 
-*A small single-screen Android app for scoring card games (English below).*
+*A small Android app for scoring several card games (English below).*
 
 ## Fonctionnalités
 
-- Objectif de points éditable.
+- Écran d'accueil listant 7 jeux de cartes (voir « Jeux pris en charge » ci-dessous), groupés par catégorie ou triés A → Z (préférence mémorisée).
+- Chaque jeu a ses propres règles : objectif de points ou nombre de manches fixe, le plus haut ou le plus bas score gagne selon le jeu, scores négatifs autorisés selon le jeu.
+- Mode équipes pour les jeux par équipes (Belote) : 2 équipes fixes, avec un champ « membres » libre par équipe.
 - Liste de joueurs (nom éditable, score total, historique des manches saisi et corrigeable manche par manche).
-- Détection automatique de la victoire (joueur atteignant l'objectif), avec animation de paillettes et podium.
+- Détection automatique de la victoire — y compris une égalité partagée entre plusieurs joueurs — avec animation de paillettes et podium.
 - Redémarrage de partie en conservant les mêmes joueurs.
-- Sauvegarde automatique des joueurs et de l'objectif (aucune autre donnée) — reprise au prochain démarrage.
+- Sauvegarde automatique des joueurs, de l'objectif, du jeu sélectionné et du tri préféré (aucune autre donnée) — reprise au prochain démarrage.
 - Thème clair/sombre suivant le thème système.
 - Interface traduite en 9 langues : anglais, français, espagnol, portugais, hindi, indonésien, russe, allemand, italien.
 - 100 % hors ligne : aucune collecte de données, aucun compte, aucune publicité, aucun achat intégré, aucune dépendance Google Play Services.
+
+## Jeux pris en charge
+
+Basic Card Score est un outil de comptage de points indépendant et non officiel. Il n'est produit, approuvé, autorisé ou affilié par aucun éditeur des jeux de cartes listés ci-dessous. Toutes les marques et tous les noms de jeux apparentés appartiennent à leurs propriétaires respectifs (liste identique à celle du dialogue « À propos » de l'app) :
+
+- Flip 7 — The Op Games
+- Uno — Mattel
+- Skyjo — Magilano
+- 6 qui prend ! — Amigo Spiele (édition française : Gigamic)
+- Papayoo — Gigamic
+- Skull King — Grandpa Beck's Games
+- Belote — jeu traditionnel, sans éditeur ni détenteur de marque
 
 ## Installation / Téléchargement
 
@@ -25,12 +39,11 @@ Petite application Android mono-écran pour compter les points des jeux de carte
 - [<img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="80">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Thorvald-FR/BasicCardScore)
 
 <!-- Badges à ajouter une fois publié sur ces stores :
-[<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height="80">](https://apt.izzysoft.de/fdroid/index/apk/io.github.thorvald_fr.basiccardscore)
 [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/io.github.thorvald_fr.basiccardscore)
 [<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80">](https://play.google.com/store/apps/details?id=io.github.thorvald_fr.basiccardscore)
 -->
 
-Empreinte SHA-256 du certificat de signature, pour vérifier l'APK téléchargé : *à renseigner ici une fois la première release réellement publiée et signée* (ne pas réutiliser celle de BasicFlipScore, dont c'est un clone — applicationId et clé de signature différents).
+Empreinte SHA-256 du certificat de signature, pour vérifier l'APK téléchargé : même keystore que BasicFlipScore, dont ce projet est un clone — `2a51e5addf7fb326ab74a92a38f2268de996a0a90241018b85d5fe03b123b687`.
 
 Vérification : `apksigner verify --print-certs BasicCardScore-vX.Y.Z.apk` (ligne « certificate SHA-256 digest »).
 
@@ -47,13 +60,13 @@ Projet Gradle Kotlin/Compose, un seul module `:app`.
 
 Prérequis : JDK 17 (aucun téléchargement automatique de toolchain — compatible avec un environnement de build sans accès réseau, comme F-Droid), Android SDK (`compileSdk`/`targetSdk` 37, `minSdk` 26).
 
-La signature de release lit `key.properties` (voir `key.properties.example`, à copier et compléter) ou, en CI, les variables d'environnement `RELEASE_STORE_FILE`/`RELEASE_STORE_PASSWORD`/`RELEASE_KEY_ALIAS`/`RELEASE_KEY_PASSWORD` ; en leur absence, l'APK release est simplement produite non signée (F-Droid compile depuis les sources et signe lui-même l'APK qu'il publie, donc ce point ne le concerne pas ; IzzyOnDroid, en revanche, distribue tel quel l'APK signé publié sur GitHub Releases). Un tag `vX.Y.Z` poussé sur GitHub déclenche `.github/workflows/release.yml`, qui construit l'APK release signée et l'attache à la *release* GitHub correspondante.
+La signature de release lit `key.properties` (voir `key.properties.example`, à copier et compléter) ou, en CI, les variables d'environnement `RELEASE_STORE_FILE`/`RELEASE_STORE_PASSWORD`/`RELEASE_KEY_ALIAS`/`RELEASE_KEY_PASSWORD` ; en leur absence, l'APK release est simplement produite non signée (F-Droid compile depuis les sources et signe lui-même l'APK qu'il publie, donc ce point ne le concerne pas). Un tag `vX.Y.Z` poussé sur GitHub déclenche `.github/workflows/release.yml`, qui construit l'APK release signée et l'attache à la *release* GitHub correspondante.
 
 ### Variantes (flavors)
 
 Deux variantes (`productFlavors`, dimension `distribution`), même `applicationId` :
 
-- **`foss`** — GitHub Releases, F-Droid, IzzyOnDroid, Obtainium. Affiche le lien de don (Liberapay/GitHub Sponsors).
+- **`foss`** — GitHub Releases, F-Droid, Obtainium. Affiche le lien de don (Liberapay/GitHub Sponsors).
 - **`play`** — pour Google Play et tout autre store dont la politique interdit les liens de paiement externes. Ne contient **aucun** lien de don ni de paiement externe.
 
 L'APK `-play` (`BasicCardScore-vX.Y.Z-play.apk`) est aussi attachée aux GitHub Releases, signée avec la même clé que l'APK `foss` — utile pour un store autre que Google Play qui interdirait lui aussi ces liens, sans avoir à passer par la Play Console.
@@ -72,7 +85,7 @@ Voir [`PRIVACY.md`](PRIVACY.md) — en résumé : aucune donnée collectée, auc
 
 Ce projet est distribué sous licence **GNU GPL v3.0 ou ultérieure** — voir [`LICENSE`](LICENSE).
 
-Basic Card Score est un outil non officiel, sans lien avec l'éditeur ou le détenteur des droits d'un jeu de cartes en particulier.
+Basic Card Score est un outil non officiel, sans lien avec l'éditeur ou le détenteur des droits d'un jeu de cartes en particulier — voir « Jeux pris en charge » ci-dessus pour le détail par jeu.
 
 ## Développement assisté par IA
 
@@ -86,7 +99,7 @@ Les *issues* et *pull requests* sont bienvenues. Le projet reste volontairement 
 
 [Liberapay](https://liberapay.com/Thorvald-FR) · [GitHub Sponsors](https://github.com/sponsors/Thorvald-FR)
 
-Ces liens n'apparaissent que dans la variante **foss** de l'app (GitHub Releases, F-Droid, IzzyOnDroid, Obtainium) — la politique de paiement de Google Play interdit tout lien de don externe direct, donc la variante **play** (Google Play) n'en contient aucun. Voir « Variantes (flavors) » ci-dessus.
+Ces liens n'apparaissent que dans la variante **foss** de l'app (GitHub Releases, F-Droid, Obtainium) — la politique de paiement de Google Play interdit tout lien de don externe direct, donc la variante **play** (Google Play) n'en contient aucun. Voir « Variantes (flavors) » ci-dessus.
 
 ---
 
@@ -94,9 +107,21 @@ Ces liens n'apparaissent que dans la variante **foss** de l'app (GitHub Releases
 
 <p align="center"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="Basic Card Score" width="250"></p>
 
-A small single-screen Android app for scoring card games: editable target score, player list (editable name, running total, round-by-round history that can be corrected after entry), automatic win detection (first player to reach the target) with a sparkle animation and podium, and "new game" that keeps the same players. Players and target score are saved automatically (no other data) and restored on next launch. Light/dark theme follows the system setting. Translated into 9 languages (English, French, Spanish, Portuguese, Hindi, Indonesian, Russian, German, Italian). Fully offline: no data collection, no account, no ads, no in-app purchases, no Google Play Services dependency.
+An Android app for scoring several card games: a home screen lists 7 card games, each with its own rules (editable target score or a fixed number of rounds, highest or lowest score wins, negative scores allowed depending on the game), grouped by category or sorted A→Z. A teams mode (Belote) handles games played by 2 fixed teams with a free-text "members" field. Each game's score screen has a player list (editable name, running total, round-by-round history that can be corrected after entry), automatic win detection — including ties, which share the win — with a sparkle animation and podium, and "new game" that keeps the same players. Players, the target score, the selected game and the sort preference are saved automatically (no other data) and restored on next launch. Light/dark theme follows the system setting. Translated into 9 languages (English, French, Spanish, Portuguese, Hindi, Indonesian, Russian, German, Italian). Fully offline: no data collection, no account, no ads, no in-app purchases, no Google Play Services dependency.
 
 Built with Kotlin and Jetpack Compose (Material3), single Gradle module `:app`.
+
+### Supported games
+
+Basic Card Score is an independent, unofficial scorekeeping tool. It is not produced, endorsed, licensed or affiliated by the publishers of the card games listed below. All related trademarks and card game names belong to their respective owners (same list as the app's "About" dialog):
+
+- Flip 7 — The Op Games
+- Uno — Mattel
+- Skyjo — Magilano
+- 6 qui prend! — Amigo Spiele (French edition: Gigamic)
+- Papayoo — Gigamic
+- Skull King — Grandpa Beck's Games
+- Belote — traditional game, no publisher or trademark holder
 
 ### Installation / Download
 
@@ -104,12 +129,11 @@ Built with Kotlin and Jetpack Compose (Material3), single Gradle module `:app`.
 - [<img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="80">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Thorvald-FR/BasicCardScore)
 
 <!-- Badges to add once published on these stores:
-[<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height="80">](https://apt.izzysoft.de/fdroid/index/apk/io.github.thorvald_fr.basiccardscore)
 [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/io.github.thorvald_fr.basiccardscore)
 [<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80">](https://play.google.com/store/apps/details?id=io.github.thorvald_fr.basiccardscore)
 -->
 
-Signing certificate SHA-256 fingerprint, to verify the downloaded APK: *to be filled in once a first signed release is actually published* (do not reuse BasicFlipScore's — this project has its own applicationId and signing key).
+Signing certificate SHA-256 fingerprint, to verify the downloaded APK: same keystore as BasicFlipScore, of which this project is a clone — `2a51e5addf7fb326ab74a92a38f2268de996a0a90241018b85d5fe03b123b687`.
 
 Verification: `apksigner verify --print-certs BasicCardScore-vX.Y.Z.apk` (the "certificate SHA-256 digest" line).
 
@@ -117,7 +141,7 @@ Verification: `apksigner verify --print-certs BasicCardScore-vX.Y.Z.apk` (the "c
 
 Two product flavors (`distribution` dimension), same `applicationId`:
 
-- **`foss`** — GitHub Releases, F-Droid, IzzyOnDroid, Obtainium. Shows the donation link (Liberapay/GitHub Sponsors).
+- **`foss`** — GitHub Releases, F-Droid, Obtainium. Shows the donation link (Liberapay/GitHub Sponsors).
 - **`play`** — for Google Play and any other store whose policy forbids external payment links. Contains **no** donation or external payment link at all.
 
 The `-play` APK (`BasicCardScore-vX.Y.Z-play.apk`) is also attached to GitHub Releases, signed with the same key as the `foss` APK — useful for a store other than Google Play that also forbids these links, without going through the Play Console.
@@ -132,7 +156,7 @@ The `-play` APK (`BasicCardScore-vX.Y.Z-play.apk`) is also attached to GitHub Re
 
 [Liberapay](https://liberapay.com/Thorvald-FR) · [GitHub Sponsors](https://github.com/sponsors/Thorvald-FR)
 
-These links only appear in the **foss** flavor (GitHub Releases, F-Droid, IzzyOnDroid, Obtainium) — Google Play's payment policy forbids direct external donation links, so the **play** flavor (Google Play) has none. See "Flavors" above.
+These links only appear in the **foss** flavor (GitHub Releases, F-Droid, Obtainium) — Google Play's payment policy forbids direct external donation links, so the **play** flavor (Google Play) has none. See "Flavors" above.
 
 ### AI-assisted development
 
@@ -144,4 +168,4 @@ Issues and pull requests are welcome. The project stays deliberately simple (no 
 
 Licensed under **GNU GPL v3.0 or later** — see [`LICENSE`](LICENSE). Privacy policy: [`PRIVACY.md`](PRIVACY.md) — no data collected, no network permission.
 
-Basic Card Score is an unofficial tool, not produced, endorsed, or affiliated with the publisher or rights holder of any specific card game.
+Basic Card Score is an unofficial tool, not produced, endorsed, or affiliated with the publisher or rights holder of any specific card game — see "Supported games" above for the breakdown by game.
