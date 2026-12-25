@@ -50,7 +50,7 @@ aujourd'hui — pas encore câblée, voir étape 3 ci-dessous) :
   podium cohérent (deux joueurs à la 1ère place). *(Décision qui annule et remplace une réponse
   précédente de l'utilisateur, qui avait d'abord validé un départage par l'ordre de la liste.)*
 
-### Étape 3 — Interface : socle de navigation FAIT, reste à faire listé ci-dessous
+### Étape 3 — Interface : navigation + règle de victoire FAITES, reste listé ci-dessous
 Pas de sélecteur de jeu en haut de l'écran de score (c'était le plan initial) — remplacé par un
 **écran d'accueil** séparé, sur demande explicite de l'utilisateur :
 - FAIT : `HomeScreen.kt` liste les 7 jeux groupés par catégorie (titres de catégorie traduits
@@ -61,16 +61,25 @@ Pas de sélecteur de jeu en haut de l'écran de score (c'était le plan initial)
   (scores réinitialisés, joueurs conservés). `AppRoot.kt` bascule accueil/score via un état dans
   `GameViewModel` + `BackHandler` (pas de Navigation Compose, volontairement, pour 2 écrans).
   Menu « Conditions et licence »/dons déplacé de l'écran de score vers l'accueil ; l'écran de
-  score a maintenant une flèche retour vers l'accueil à la place.
-- RESTE À FAIRE : câbler la règle de victoire généralisée de l'étape 2 (HIGHEST/LOWEST +
-  égalités ex aequo) dans `GameViewModel.winner` — actuellement encore l'ancienne règle "premier
-  de la liste à franchir l'objectif", jamais revue depuis BasicFlipScore. Afficher
-  « Manche {jouées} / {N} » à la place de l'objectif pour les jeux FIXED_ROUNDS (`roundsPlayed`
-  existe déjà, juste pas branché sur l'affichage selon `EndCondition`). Autoriser le signe "-"
+  score a maintenant une flèche retour vers l'accueil à la place. Titres de catégorie resserrés/
+  mis en valeur (labelLarge majuscules couleur primary) après un retour utilisateur sur la première
+  capture.
+- FAIT : règle de victoire généralisée câblée dans `GameViewModel` — `isGameOver` lit
+  `GameRules.endCondition` (TARGET : un joueur atteint/dépasse l'objectif ; FIXED_ROUNDS :
+  `roundsPlayed` atteint le nombre de manches, corrige au passage un bug latent où un jeu
+  FIXED_ROUNDS terminait la partie dès qu'un total dépassait ce nombre). `winners` (liste) lit
+  `GameRules.winDirection` pour trouver le(s) meilleur(s) total(aux) parmi tous les joueurs — plus
+  "premier de la liste à franchir le seuil". Égalité réelle → victoire partagée (bannière
+  `winner_banner_tie`, 9 langues, et podium qui regroupe les joueurs à égalité sur une même
+  marche ; noms joints via `android.icu.text.ListFormatter`, localisé sans ressource
+  supplémentaire). Podium trié selon `winDirection` (ascendant pour LOWEST) au lieu de toujours
+  décroissant. Testé sur appareil réel : Skyjo (LOWEST+TARGET, le premier à franchir l'objectif ne
+  gagne pas), égalité à deux, Skull King (FIXED_ROUNDS, ne termine plus après une seule manche).
+- RESTE À FAIRE : afficher « Manche {jouées} / {N} » à la place de l'objectif pour les jeux
+  FIXED_ROUNDS (le libellé affiché reste « Objectif de points » même pour Papayoo/Skull King —
+  seul le calcul de fin de partie a été corrigé, pas encore le texte). Autoriser le signe "-"
   dans la saisie des manches uniquement quand `allowNegativeScores` est vrai pour le jeu
   sélectionné (`PlayerRow`/`RoundInputChip` filtrent actuellement aux chiffres seulement).
-  **Avant de livrer cette partie : build `assembleDebug`, `adb install -r`, confirmation sur
-  appareil réel (règle déjà dans CLAUDE.md pour toute modif touchant victoire/saisie/reset).**
 - RESTE À FAIRE — mode équipes (Belote) : remplacer la liste de joueurs par exactement 2 lignes
   "équipe" fixes (pas de bouton ajouter/supprimer), chacune avec un nom éditable + un champ libre
   "membres" (texte descriptif, ex. "Alice & Bob", pas de suivi individuel par joueur) + total +
