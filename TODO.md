@@ -91,12 +91,32 @@ Pas de sélecteur de jeu en haut de l'écran de score (c'était le plan initial)
   les noms). Testé sur appareil réel : entrée dans Belote depuis un jeu à 3 joueurs (ramené à 2,
   noms/membres conservés), scores et victoire d'équipe corrects, persistance après redémarrage.
 
-### Étape 4 — Marques et textes : PAS COMMENCÉ
-Écran/dialogue "À propos" (même style que le dialogue de licence existant) : mention non-
-officielle + liste des jeux cités avec leur détenteur de marque (vérifier chaque propriétaire,
-signaler ceux incertains plutôt que deviner). Belote : jeu traditionnel, pas de détenteur de
-marque. Traductions des nouveaux textes dans les 9 langues (sauf les 7 noms de jeux, non traduits
-comme `logo_title`).
+### Étape 4 — Marques et textes : FAIT
+Dialogue "À propos" (`AboutDialog`, même style que `LicenseDialog`), ouvert depuis une nouvelle
+entrée de menu "À propos" dans `OverflowMenu` (accueil). Contenu (`about_text`) : mention que
+l'app est un outil indépendant et non officiel, puis la liste des 7 jeux avec leur éditeur/
+détenteur de marque — **chaque propriétaire vérifié par recherche avant d'écrire le texte**, pas
+deviné :
+- Flip 7 — The Op Games (USAopoly). Quelques fiches revendeur citent aussi "Catch Up Games" ou
+  "Randolph" sans explication (éditions régionales probables, non élucidé) — The Op Games retenu
+  comme éditeur principal.
+- Uno — Mattel, Inc. (marque déposée USPTO confirmée, dépôt 1974, enregistrée 1975).
+- Skyjo — Magilano. Nuance trouvée mais non résolue : le dépôt de marque USPTO lui-même est au nom
+  d'un individu, Alexander Bernhardt (le créateur du jeu), pas de la société Magilano — "Magilano"
+  retenu dans le texte comme éditeur, plus reconnaissable publiquement.
+- 6 qui prend! — Amigo Spiele (éditeur allemand d'origine), édition française distribuée par
+  Gigamic — les deux sont cités plutôt que de trancher, l'ambiguïté (plusieurs éditions
+  régionales sous des noms différents : Take 5, Take 6, Mayfair Games aux USA...) ne permettant
+  pas de désigner un seul propriétaire avec certitude.
+- Papayoo — Gigamic. L'attribution à Bruno Cathala envisagée avant vérification s'est révélée
+  **non fondée** (aucune source ne le relie au jeu) et a été abandonnée ; le designer crédité par
+  Gigamic est "GB Concept", non expliqué davantage.
+- Skull King — Grandpa Beck's Games, Inc. (marque déposée USPTO confirmée, 2017/2021).
+- Belote — jeu traditionnel, sans éditeur ni détenteur de marque (déjà établi).
+
+Texte traduit dans les 9 langues (noms de jeux et d'éditeurs non traduits, comme `logo_title`).
+Testé sur appareil réel : le dialogue s'ouvre depuis le menu ⋮ de l'accueil, affiche le texte
+correctement (défilement si besoin) et se ferme avec "Fermer".
 
 ### Étape 5 — Vérifications : PAS COMMENCÉ
 Tests unitaires purs Kotlin (pas de dépendance Android) du moteur de règles : fin de partie +
