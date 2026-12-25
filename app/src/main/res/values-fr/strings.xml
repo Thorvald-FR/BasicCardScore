@@ -6,6 +6,8 @@
     <string name="rounds_count_label">Nombre de manches</string>
     <string name="round_progress_label">Manche %1$d/%2$d</string>
     <string name="player_name_default">Joueur %1$d</string>
+    <string name="team_name_default">Équipe %1$d</string>
+    <string name="team_members_hint">Membres (ex. Alice et Bob)</string>
     <string name="add_player">Ajouter un joueur</string>
     <string name="new_game">Nouvelle partie</string>
     <string name="end_round">Fin de tour</string>

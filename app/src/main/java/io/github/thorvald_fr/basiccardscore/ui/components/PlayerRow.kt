@@ -62,6 +62,7 @@ fun PlayerRow(
     isLocked: Boolean,
     canRemove: Boolean,
     allowNegativeScores: Boolean,
+    showMembersField: Boolean,
     onRemove: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -97,6 +98,9 @@ fun PlayerRow(
                 }
             }
         }
+        if (showMembersField) {
+            MembersField(player = player, isLocked = isLocked)
+        }
         Spacer(modifier = Modifier.padding(top = 6.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -122,6 +126,35 @@ fun PlayerRow(
             )
         }
     }
+}
+
+/** Free-text "who's on this team" field, shown only for a teams-mode game (see
+ *  [io.github.thorvald_fr.basiccardscore.ui.games.GameRules.teamsMode]) — a description like
+ *  "Alice & Bob", not a structured per-player assignment. */
+@Composable
+private fun MembersField(player: PlayerState, isLocked: Boolean) {
+    val textColor = MaterialTheme.colorScheme.onSurfaceVariant
+    BasicTextField(
+        value = player.members,
+        onValueChange = { player.members = it },
+        readOnly = isLocked,
+        singleLine = true,
+        textStyle = TextStyle(color = textColor, fontSize = 14.sp),
+        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+        modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+        decorationBox = { inner ->
+            Box {
+                if (player.members.isEmpty()) {
+                    Text(
+                        text = stringResource(R.string.team_members_hint),
+                        color = textColor.copy(alpha = 0.6f),
+                        fontSize = 14.sp,
+                    )
+                }
+                inner()
+            }
+        },
+    )
 }
 
 @Composable

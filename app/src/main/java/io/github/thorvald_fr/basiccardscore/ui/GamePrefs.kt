@@ -23,6 +23,10 @@ private object PrefsKeys {
      *  is never persisted, so this is the only way the home screen's "Resume" card can know a
      *  game is in progress after a process restart. */
     val GAME_IN_PROGRESS = booleanPreferencesKey("game_in_progress")
+    /** Free-text "members" field of each player/team, in the same order as [PLAYER_NAMES] and
+     *  joined the same way — empty for every non-team game, so blank entries are kept (never
+     *  filtered out) to stay aligned by position with the names list. */
+    val TEAM_MEMBERS = stringPreferencesKey("team_members")
 }
 
 data class SavedGameSetup(
@@ -31,6 +35,7 @@ data class SavedGameSetup(
     val selectedGameId: String?,
     val sortMode: String,
     val gameInProgress: Boolean,
+    val teamMembers: List<String>,
 )
 
 /** Persists the players list, the current game objective, the home screen's sort preference,
@@ -46,7 +51,9 @@ class GamePrefsStore(private val context: Context) {
         val selectedGameId = prefs[PrefsKeys.SELECTED_GAME_ID]
         val sortMode = prefs[PrefsKeys.SORT_MODE] ?: SortMode.CATEGORY.name
         val gameInProgress = prefs[PrefsKeys.GAME_IN_PROGRESS] ?: false
-        return SavedGameSetup(names, target, selectedGameId, sortMode, gameInProgress)
+        val membersSplit = (prefs[PrefsKeys.TEAM_MEMBERS] ?: "").split("\n")
+        val teamMembers = names.indices.map { membersSplit.getOrElse(it) { "" } }
+        return SavedGameSetup(names, target, selectedGameId, sortMode, gameInProgress, teamMembers)
     }
 
     suspend fun save(
@@ -55,6 +62,7 @@ class GamePrefsStore(private val context: Context) {
         selectedGameId: String?,
         sortMode: String,
         gameInProgress: Boolean,
+        teamMembers: List<String>,
     ) {
         context.gamePrefsDataStore.edit { prefs ->
             prefs[PrefsKeys.PLAYER_NAMES] = playerNames.joinToString("\n")
@@ -64,6 +72,7 @@ class GamePrefsStore(private val context: Context) {
             }
             prefs[PrefsKeys.SORT_MODE] = sortMode
             prefs[PrefsKeys.GAME_IN_PROGRESS] = gameInProgress
+            prefs[PrefsKeys.TEAM_MEMBERS] = teamMembers.joinToString("\n")
         }
     }
 }

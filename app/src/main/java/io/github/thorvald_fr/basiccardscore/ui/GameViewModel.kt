@@ -23,9 +23,12 @@ class RoundEntry(initial: Int) {
     val value: Int get() = text.toIntOrNull() ?: 0
 }
 
-/** One player's name, running total and round-by-round history. */
+/** One player's name, running total and round-by-round history. [members] is only shown/edited
+ *  for a teams-mode game (see [GameRules.teamsMode]) — a free-text description of who's on the
+ *  team (e.g. "Alice & Bob"), not a structured per-player assignment. */
 class PlayerState(val id: Int, initialName: String) {
     var name by mutableStateOf(initialName)
+    var members by mutableStateOf("")
     val rounds = mutableStateListOf<RoundEntry>()
     var pendingInput by mutableStateOf("")
     val total: Int get() = rounds.sumOf { it.value }
@@ -75,7 +78,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             val saved = prefsStore.load()
             if (saved != null) {
                 targetScoreInput = saved.targetScore.toString()
-                saved.playerNames.forEach { addPlayer(name = it) }
+                saved.playerNames.forEachIndexed { index, playerName ->
+                    addPlayer(name = playerName)
+                    players.last().members = saved.teamMembers.getOrElse(index) { "" }
+                }
                 selectedGame = saved.selectedGameId?.let { GameCatalog.byId(it) }
                 sortMode = runCatching { SortMode.valueOf(saved.sortMode) }.getOrDefault(SortMode.CATEGORY)
                 gameInProgress = saved.gameInProgress
@@ -93,10 +99,12 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val gameId: String?,
         val sort: SortMode,
         val inProgress: Boolean,
+        val members: List<String>,
     )
 
     /** Debounced autosave of the players list, the current objective, the selected game, the
-     *  sort preference and whether that game has rounds played — never the round history. */
+     *  sort preference, the teams "members" text and whether that game has rounds played —
+     *  never the round history. */
     @OptIn(FlowPreview::class)
     private fun persistOnChange() {
         viewModelScope.launch {
@@ -107,6 +115,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                     gameId = selectedGame?.id,
                     sort = sortMode,
                     inProgress = gameInProgress,
+                    members = players.map { it.members },
                 )
             }
                 .debounce(400)
@@ -118,6 +127,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                         selectedGameId = snapshot.gameId,
                         sortMode = snapshot.sort.name,
                         gameInProgress = snapshot.inProgress,
+                        teamMembers = snapshot.members,
                     )
                 }
         }
@@ -168,6 +178,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         get() = players.maxOfOrNull { it.rounds.size } ?: 0
 
     fun addPlayer(name: String? = null) {
+        if (name == null && selectedGame?.teamsMode == true) return
         val id = nextId++
         val playerName = name ?: getApplication<Application>().getString(R.string.player_name_default, id)
         players.add(PlayerState(id, playerName))
@@ -239,9 +250,30 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 EndCondition.TARGET -> game.defaultTarget
                 EndCondition.FIXED_ROUNDS -> game.defaultRounds.takeIf { it > 0 } ?: players.size
             }.toString()
+            if (game.teamsMode) {
+                applyTeamsRoster()
+            }
         }
         selectedGame = game
         screen = Screen.SCORE
+    }
+
+    /**
+     * Trims the roster to exactly 2 entries when entering a teams-mode game (see
+     * [GameRules.teamsMode]) — teams are 2 fixed rows, no add/remove button. A player still
+     * carrying its untouched default name (e.g. "Player 3") is renamed to a default team name
+     * ("Team 1"/"Team 2"); a custom name is left alone.
+     */
+    private fun applyTeamsRoster() {
+        while (players.size > 2) {
+            players.removeAt(players.lastIndex)
+        }
+        val context = getApplication<Application>()
+        players.forEachIndexed { index, player ->
+            if (player.name == context.getString(R.string.player_name_default, player.id)) {
+                player.name = context.getString(R.string.team_name_default, index + 1)
+            }
+        }
     }
 
     fun openHome() {

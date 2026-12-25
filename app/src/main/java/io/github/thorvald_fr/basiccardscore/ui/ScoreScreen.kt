@@ -164,6 +164,7 @@ fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
                     isLocked = isGameOver,
                     canRemove = viewModel.players.size > GameViewModel.MIN_PLAYERS,
                     allowNegativeScores = viewModel.selectedGame?.allowNegativeScores ?: false,
+                    showMembersField = viewModel.selectedGame?.teamsMode == true,
                     onRemove = { viewModel.removePlayer(player) },
                 )
             }
@@ -171,6 +172,11 @@ fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
             item {
                 if (isGameOver) {
                     NewGameButton(onClick = { viewModel.startNewGame() })
+                } else if (viewModel.selectedGame?.teamsMode == true) {
+                    // Teams are 2 fixed rows (see GameRules.teamsMode) — no "add player" button.
+                    Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+                        EndRoundButton(onClick = { viewModel.endRound() })
+                    }
                 } else {
                     Row(
                         modifier = Modifier.fillMaxWidth(),

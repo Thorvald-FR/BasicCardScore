@@ -6,6 +6,8 @@
     <string name="rounds_count_label">Número de rodadas</string>
     <string name="round_progress_label">Rodada %1$d/%2$d</string>
     <string name="player_name_default">Jogador %1$d</string>
+    <string name="team_name_default">Equipe %1$d</string>
+    <string name="team_members_hint">Membros (ex. Alice e Bob)</string>
     <string name="add_player">Adicionar jogador</string>
     <string name="new_game">Nova partida</string>
     <string name="end_round">Terminar rodada</string>
