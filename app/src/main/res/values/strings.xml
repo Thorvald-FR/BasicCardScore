@@ -22,6 +22,7 @@
     <string name="points_suffix">pts</string>
     <string name="remove_player">Remove this player</string>
     <string name="menu_open">More options</string>
+    <string name="menu_about">About</string>
     <string name="menu_license">Terms &amp; license</string>
     <string name="menu_support_liberapay">Support the developer (Liberapay)</string>
     <string name="menu_support_github_sponsors">Support the developer (GitHub Sponsors)</string>
@@ -45,4 +46,6 @@
     <string name="switch_game_dialog_message">The current game will be reset (scores back to zero). Players are kept.</string>
     <string name="switch_game_dialog_confirm">Switch game</string>
     <string name="switch_game_dialog_cancel">Cancel</string>
+    <string name="about_dialog_title">About the card games</string>
+    <string name="about_text">"Basic Card Score is an independent, unofficial scorekeeping tool. It is not produced, endorsed, licensed or affiliated by the publishers of the card games listed below. All related trademarks and card game names belong to their respective owners.\n\n• Flip 7 — The Op Games\n• Uno — Mattel\n• Skyjo — Magilano\n• 6 qui prend! — Amigo Spiele (French edition: Gigamic)\n• Papayoo — Gigamic\n• Skull King — Grandpa Beck\'s Games\n• Belote — traditional game, no publisher or trademark holder"</string>
 </resources>

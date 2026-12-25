@@ -212,7 +212,7 @@ fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
 }
 
 @Composable
-fun OverflowMenu(onShowLicense: () -> Unit) {
+fun OverflowMenu(onShowLicense: () -> Unit, onShowAbout: () -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     val context = LocalContext.current
 
@@ -225,6 +225,13 @@ fun OverflowMenu(onShowLicense: () -> Unit) {
             )
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.menu_about)) },
+                onClick = {
+                    expanded = false
+                    onShowAbout()
+                },
+            )
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.menu_license)) },
                 onClick = {
@@ -265,6 +272,26 @@ fun LicenseDialog(onDismiss: () -> Unit) {
         text = {
             Box(modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
                 Text(stringResource(R.string.license_text))
+            }
+        },
+    )
+}
+
+/** Unofficial-tool disclaimer and trademark credits for the card games listed in the home
+ *  screen's catalog (see GameCatalog) — verified per game rather than guessed; see about_text. */
+@Composable
+fun AboutDialog(onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.license_dialog_close))
+            }
+        },
+        title = { Text(stringResource(R.string.about_dialog_title)) },
+        text = {
+            Box(modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
+                Text(stringResource(R.string.about_text))
             }
         },
     )

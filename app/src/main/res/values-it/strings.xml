@@ -16,6 +16,7 @@
     <string name="points_suffix">pt</string>
     <string name="remove_player">Rimuovi questo giocatore</string>
     <string name="menu_open">Altre opzioni</string>
+    <string name="menu_about">Informazioni</string>
     <string name="menu_license">Termini e licenza</string>
     <string name="menu_support_liberapay">Supporta lo sviluppatore (Liberapay)</string>
     <string name="menu_support_github_sponsors">Supporta lo sviluppatore (GitHub Sponsors)</string>
@@ -38,4 +39,6 @@
     <string name="switch_game_dialog_message">La partita in corso verrà azzerata (i punteggi tornano a zero). I giocatori vengono mantenuti.</string>
     <string name="switch_game_dialog_confirm">Cambia gioco</string>
     <string name="switch_game_dialog_cancel">Annulla</string>
+    <string name="about_dialog_title">Informazioni sui giochi</string>
+    <string name="about_text">"Basic Card Score è uno strumento di conteggio punti indipendente e non ufficiale. Non è prodotto, approvato, concesso in licenza o affiliato dagli editori dei giochi di carte elencati di seguito. Tutti i marchi e i nomi di gioco correlati appartengono ai rispettivi proprietari.\n\n• Flip 7 — The Op Games\n• Uno — Mattel\n• Skyjo — Magilano\n• 6 qui prend! — Amigo Spiele (edizione francese: Gigamic)\n• Papayoo — Gigamic\n• Skull King — Grandpa Beck\'s Games\n• Belote — gioco tradizionale, senza editore né titolare del marchio"</string>
 </resources>

@@ -48,6 +48,7 @@ import io.github.thorvald_fr.basiccardscore.ui.games.WinDirection
 @Composable
 fun HomeScreen(viewModel: GameViewModel) {
     var showLicense by remember { mutableStateOf(false) }
+    var showAbout by remember { mutableStateOf(false) }
 
     Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         LazyColumn(
@@ -64,7 +65,10 @@ fun HomeScreen(viewModel: GameViewModel) {
                     verticalAlignment = Alignment.Top,
                 ) {
                     AppLogo()
-                    OverflowMenu(onShowLicense = { showLicense = true })
+                    OverflowMenu(
+                        onShowLicense = { showLicense = true },
+                        onShowAbout = { showAbout = true },
+                    )
                 }
             }
 
@@ -110,6 +114,10 @@ fun HomeScreen(viewModel: GameViewModel) {
 
     if (showLicense) {
         LicenseDialog(onDismiss = { showLicense = false })
+    }
+
+    if (showAbout) {
+        AboutDialog(onDismiss = { showAbout = false })
     }
 
     viewModel.pendingGameSwitch?.let {

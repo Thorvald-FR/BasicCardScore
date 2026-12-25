@@ -16,6 +16,7 @@
     <string name="points_suffix">очк</string>
     <string name="remove_player">Удалить этого игрока</string>
     <string name="menu_open">Другие параметры</string>
+    <string name="menu_about">О приложении</string>
     <string name="menu_license">Условия и лицензия</string>
     <string name="menu_support_liberapay">Поддержать разработчика (Liberapay)</string>
     <string name="menu_support_github_sponsors">Поддержать разработчика (GitHub Sponsors)</string>
@@ -38,4 +39,6 @@
     <string name="switch_game_dialog_message">Текущая партия будет сброшена (счёт обнулится). Игроки сохранятся.</string>
     <string name="switch_game_dialog_confirm">Сменить игру</string>
     <string name="switch_game_dialog_cancel">Отмена</string>
+    <string name="about_dialog_title">Об играх</string>
+    <string name="about_text">"Basic Card Score — независимый, неофициальный инструмент для подсчёта очков. Приложение не производится, не одобряется, не лицензируется издателями перечисленных ниже карточных игр и не связано с ними. Все соответствующие товарные знаки и названия игр принадлежат своим владельцам.\n\n• Flip 7 — The Op Games\n• Uno — Mattel\n• Skyjo — Magilano\n• 6 qui prend! — Amigo Spiele (французское издание: Gigamic)\n• Papayoo — Gigamic\n• Skull King — Grandpa Beck\'s Games\n• Belote — традиционная игра, без издателя и правообладателя товарного знака"</string>
 </resources>

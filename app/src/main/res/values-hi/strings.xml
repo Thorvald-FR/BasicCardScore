@@ -16,6 +16,7 @@
     <string name="points_suffix">अंक</string>
     <string name="remove_player">इस खिलाड़ी को हटाएं</string>
     <string name="menu_open">अधिक विकल्प</string>
+    <string name="menu_about">परिचय</string>
     <string name="menu_license">शर्तें और लाइसेंस</string>
     <string name="menu_support_liberapay">डेवलपर को सपोर्ट करें (Liberapay)</string>
     <string name="menu_support_github_sponsors">डेवलपर को सपोर्ट करें (GitHub Sponsors)</string>
@@ -38,4 +39,6 @@
     <string name="switch_game_dialog_message">चालू गेम रीसेट हो जाएगा (स्कोर शून्य पर वापस आ जाएंगे)। खिलाड़ी बने रहेंगे।</string>
     <string name="switch_game_dialog_confirm">गेम बदलें</string>
     <string name="switch_game_dialog_cancel">रद्द करें</string>
+    <string name="about_dialog_title">खेलों के बारे में</string>
+    <string name="about_text">"Basic Card Score एक स्वतंत्र, गैर-आधिकारिक स्कोर गिनने वाला टूल है। यह नीचे सूचीबद्ध कार्ड गेम्स के प्रकाशकों द्वारा निर्मित, समर्थित, लाइसेंस प्राप्त या संबद्ध नहीं है। संबंधित सभी ट्रेडमार्क और गेम के नाम उनके संबंधित मालिकों के हैं।\n\n• Flip 7 — The Op Games\n• Uno — Mattel\n• Skyjo — Magilano\n• 6 qui prend! — Amigo Spiele (फ़्रेंच संस्करण: Gigamic)\n• Papayoo — Gigamic\n• Skull King — Grandpa Beck\'s Games\n• Belote — पारंपरिक खेल, कोई प्रकाशक या ट्रेडमार्क धारक नहीं"</string>
 </resources>
