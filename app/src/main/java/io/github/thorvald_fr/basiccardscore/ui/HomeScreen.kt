@@ -31,6 +31,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.github.thorvald_fr.basiccardscore.R
 import io.github.thorvald_fr.basiccardscore.ui.components.AppLogo
 import io.github.thorvald_fr.basiccardscore.ui.games.EndCondition
@@ -55,11 +56,10 @@ fun HomeScreen(viewModel: GameViewModel) {
                 .windowInsetsPadding(WindowInsets.systemBars)
                 .padding(horizontal = 20.dp),
             contentPadding = PaddingValues(vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             item {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.Top,
                 ) {
@@ -72,6 +72,7 @@ fun HomeScreen(viewModel: GameViewModel) {
                 SortToggle(
                     sortMode = viewModel.sortMode,
                     onSortModeChange = { viewModel.sortMode = it },
+                    modifier = Modifier.padding(bottom = 16.dp),
                 )
             }
 
@@ -81,6 +82,7 @@ fun HomeScreen(viewModel: GameViewModel) {
                     ResumeCard(
                         game = resumeGame,
                         onClick = { viewModel.requestSelectGame(resumeGame) },
+                        modifier = Modifier.padding(bottom = 16.dp),
                     )
                 }
             }
@@ -119,9 +121,9 @@ fun HomeScreen(viewModel: GameViewModel) {
 }
 
 @Composable
-private fun SortToggle(sortMode: SortMode, onSortModeChange: (SortMode) -> Unit) {
+private fun SortToggle(sortMode: SortMode, onSortModeChange: (SortMode) -> Unit, modifier: Modifier = Modifier) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .clip(RoundedCornerShape(20.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant),
     ) {
@@ -156,9 +158,9 @@ private fun SortToggleOption(label: String, selected: Boolean, onClick: () -> Un
 }
 
 @Composable
-private fun ResumeCard(game: GameRules, onClick: () -> Unit) {
+private fun ResumeCard(game: GameRules, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant)
@@ -176,10 +178,10 @@ private fun ResumeCard(game: GameRules, onClick: () -> Unit) {
 @Composable
 private fun CategoryHeader(category: GameCategory) {
     Text(
-        text = stringResource(categoryTitleRes(category)),
-        style = MaterialTheme.typography.titleMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(top = 4.dp),
+        text = stringResource(categoryTitleRes(category)).uppercase(),
+        style = MaterialTheme.typography.labelLarge.copy(letterSpacing = 1.2.sp),
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(top = 20.dp, bottom = 8.dp),
     )
 }
 
@@ -197,7 +199,7 @@ private fun GameRow(game: GameRules, onClick: () -> Unit) {
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
-            .padding(vertical = 12.dp, horizontal = 4.dp),
+            .padding(vertical = 8.dp, horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
