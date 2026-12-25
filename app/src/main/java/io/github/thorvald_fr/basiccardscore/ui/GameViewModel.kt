@@ -12,7 +12,7 @@ import io.github.thorvald_fr.basiccardscore.R
 import io.github.thorvald_fr.basiccardscore.ui.games.EndCondition
 import io.github.thorvald_fr.basiccardscore.ui.games.GameCatalog
 import io.github.thorvald_fr.basiccardscore.ui.games.GameRules
-import io.github.thorvald_fr.basiccardscore.ui.games.WinDirection
+import io.github.thorvald_fr.basiccardscore.ui.games.RulesEngine
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
@@ -142,30 +142,22 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     val isGameOver: Boolean
         get() {
             val game = selectedGame ?: return false
-            val value = targetScore
-            if (value <= 0) return false
-            return when (game.endCondition) {
-                EndCondition.TARGET -> players.any { it.total >= value }
-                EndCondition.FIXED_ROUNDS -> roundsPlayed >= value
-            }
+            return RulesEngine.isGameOver(game, players.map { it.total }, roundsPlayed, targetScore)
         }
 
     /**
-     * The game's winners once it is over: the best total for the selected game's
-     * [WinDirection] among *all* players, not necessarily the one whose round crossed the
-     * TARGET threshold. More than one player can come back here — a tie on the best total is a
-     * shared win, never broken by list order (see CLAUDE.md). Empty while the game is still in
-     * progress.
+     * The game's winners once it is over: the best total for the selected game's win direction
+     * among *all* players, not necessarily the one whose round crossed the TARGET threshold.
+     * More than one player can come back here — a tie on the best total is a shared win, never
+     * broken by list order (see CLAUDE.md). Empty while the game is still in progress. See
+     * [RulesEngine] for the underlying, unit-tested logic.
      */
     val winners: List<PlayerState>
         get() {
-            if (!isGameOver) return emptyList()
             val game = selectedGame ?: return emptyList()
-            val best = when (game.winDirection) {
-                WinDirection.HIGHEST -> players.maxOf { it.total }
-                WinDirection.LOWEST -> players.minOf { it.total }
-            }
-            return players.filter { it.total == best }
+            val totals = players.map { it.total }
+            val indices = RulesEngine.winnerIndices(game, totals, roundsPlayed, targetScore)
+            return indices.map { players[it] }
         }
 
     /**

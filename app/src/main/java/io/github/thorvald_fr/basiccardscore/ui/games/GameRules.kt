@@ -110,3 +110,33 @@ object GameCatalog {
 
     fun byId(id: String): GameRules? = games.find { it.id == id }
 }
+
+/**
+ * End-of-game and winner logic, extracted out of [io.github.thorvald_fr.basiccardscore.ui.GameViewModel]
+ * so it can be unit-tested with plain JUnit — no Android/Compose dependency, operates only on
+ * player totals. [targetValue] is the live objective for a TARGET game or the round count for a
+ * FIXED_ROUNDS game (same dual meaning as [GameViewModel]'s `targetScoreInput`/`targetScore`).
+ */
+object RulesEngine {
+    fun isGameOver(game: GameRules, totals: List<Int>, roundsPlayed: Int, targetValue: Int): Boolean {
+        if (targetValue <= 0) return false
+        return when (game.endCondition) {
+            EndCondition.TARGET -> totals.any { it >= targetValue }
+            EndCondition.FIXED_ROUNDS -> roundsPlayed >= targetValue
+        }
+    }
+
+    /**
+     * Indices into [totals] of the winner(s) once the game is over — empty if it isn't. More
+     * than one index on a tie for the best total: a shared win, never broken by list order.
+     */
+    fun winnerIndices(game: GameRules, totals: List<Int>, roundsPlayed: Int, targetValue: Int): List<Int> {
+        if (totals.isEmpty()) return emptyList()
+        if (!isGameOver(game, totals, roundsPlayed, targetValue)) return emptyList()
+        val best = when (game.winDirection) {
+            WinDirection.HIGHEST -> totals.max()
+            WinDirection.LOWEST -> totals.min()
+        }
+        return totals.indices.filter { totals[it] == best }
+    }
+}
