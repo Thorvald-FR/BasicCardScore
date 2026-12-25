@@ -16,4 +16,21 @@
     <string name="menu_support_github_sponsors">Supporta lo sviluppatore (GitHub Sponsors)</string>
     <string name="license_dialog_title">Termini di utilizzo</string>
     <string name="license_dialog_close">Chiudi</string>
+    <string name="back_to_home">Torna alla home</string>
+    <string name="category_score_race">Vince il punteggio più alto</string>
+    <string name="category_low_score">Vince il punteggio più basso</string>
+    <string name="category_tricks_and_bids">Prese e puntate</string>
+    <string name="category_teams">Giochi a squadre</string>
+    <string name="sort_by_category">Per categoria</string>
+    <string name="sort_alphabetical">A → Z</string>
+    <string name="resume_game_banner">Riprendi: %1$s</string>
+    <string name="rule_summary_target_highest">Obiettivo %1$d · vince il più alto</string>
+    <string name="rule_summary_target_lowest">Finisce a %1$d · vince il più basso</string>
+    <string name="rule_summary_fixed_rounds_highest">%1$d turni · vince il più alto</string>
+    <string name="rule_summary_fixed_rounds_lowest">%1$d turni · vince il più basso</string>
+    <string name="rule_summary_fixed_rounds_players_lowest">Turni = numero di giocatori · vince il più basso</string>
+    <string name="switch_game_dialog_title">Cambiare gioco?</string>
+    <string name="switch_game_dialog_message">La partita in corso verrà azzerata (i punteggi tornano a zero). I giocatori vengono mantenuti.</string>
+    <string name="switch_game_dialog_confirm">Cambia gioco</string>
+    <string name="switch_game_dialog_cancel">Annulla</string>
 </resources>

@@ -16,4 +16,21 @@
     <string name="menu_support_github_sponsors">Dukung pengembang (GitHub Sponsors)</string>
     <string name="license_dialog_title">Syarat Penggunaan</string>
     <string name="license_dialog_close">Tutup</string>
+    <string name="back_to_home">Kembali ke beranda</string>
+    <string name="category_score_race">Skor tertinggi menang</string>
+    <string name="category_low_score">Skor terendah menang</string>
+    <string name="category_tricks_and_bids">Trik &amp; taruhan</string>
+    <string name="category_teams">Permainan tim</string>
+    <string name="sort_by_category">Berdasarkan kategori</string>
+    <string name="sort_alphabetical">A → Z</string>
+    <string name="resume_game_banner">Lanjutkan: %1$s</string>
+    <string name="rule_summary_target_highest">Target %1$d · tertinggi menang</string>
+    <string name="rule_summary_target_lowest">Berakhir di %1$d · terendah menang</string>
+    <string name="rule_summary_fixed_rounds_highest">%1$d ronde · tertinggi menang</string>
+    <string name="rule_summary_fixed_rounds_lowest">%1$d ronde · terendah menang</string>
+    <string name="rule_summary_fixed_rounds_players_lowest">Ronde = jumlah pemain · terendah menang</string>
+    <string name="switch_game_dialog_title">Ganti permainan?</string>
+    <string name="switch_game_dialog_message">Permainan yang sedang berlangsung akan direset (skor kembali ke nol). Pemain tetap dipertahankan.</string>
+    <string name="switch_game_dialog_confirm">Ganti permainan</string>
+    <string name="switch_game_dialog_cancel">Batal</string>
 </resources>

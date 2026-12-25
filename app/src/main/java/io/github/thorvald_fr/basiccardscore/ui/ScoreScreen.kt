@@ -28,6 +28,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.AlertDialog
@@ -78,7 +79,6 @@ private const val GITHUB_SPONSORS_URL = "https://github.com/sponsors/Thorvald-FR
 fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
     val winner = viewModel.winner
     val isGameOver = winner != null
-    var showLicense by remember { mutableStateOf(false) }
 
     Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         LazyColumn(
@@ -92,11 +92,16 @@ fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
             item {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.Top,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    IconButton(onClick = { viewModel.openHome() }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.back_to_home),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     AppLogo()
-                    OverflowMenu(onShowLicense = { showLicense = true })
                 }
             }
 
@@ -163,14 +168,10 @@ fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
             }
         }
     }
-
-    if (showLicense) {
-        LicenseDialog(onDismiss = { showLicense = false })
-    }
 }
 
 @Composable
-private fun OverflowMenu(onShowLicense: () -> Unit) {
+fun OverflowMenu(onShowLicense: () -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     val context = LocalContext.current
 
@@ -211,7 +212,7 @@ private fun OverflowMenu(onShowLicense: () -> Unit) {
 }
 
 @Composable
-private fun LicenseDialog(onDismiss: () -> Unit) {
+fun LicenseDialog(onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = {

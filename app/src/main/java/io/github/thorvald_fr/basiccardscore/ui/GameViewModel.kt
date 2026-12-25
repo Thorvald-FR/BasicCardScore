@@ -9,6 +9,9 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.thorvald_fr.basiccardscore.R
+import io.github.thorvald_fr.basiccardscore.ui.games.EndCondition
+import io.github.thorvald_fr.basiccardscore.ui.games.GameCatalog
+import io.github.thorvald_fr.basiccardscore.ui.games.GameRules
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
@@ -27,6 +30,13 @@ class PlayerState(val id: Int, initialName: String) {
     val total: Int get() = rounds.sumOf { it.value }
 }
 
+/** Which of the app's two screens is current. Plain ViewModel state rather than Navigation
+ *  Compose: there are only two screens, so this plus a BackHandler (see AppRoot.kt) is enough. */
+enum class Screen { HOME, SCORE }
+
+/** Game list sort order on the home screen, persisted (see GamePrefsStore). */
+enum class SortMode { CATEGORY, ALPHABETICAL }
+
 class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     private val prefsStore = GamePrefsStore(application)
@@ -38,6 +48,25 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     val players = mutableStateListOf<PlayerState>()
 
+    var screen by mutableStateOf(Screen.HOME)
+        private set
+
+    var sortMode by mutableStateOf(SortMode.CATEGORY)
+
+    var selectedGame by mutableStateOf<GameRules?>(null)
+        private set
+
+    /** Non-null while the "switch game?" confirmation dialog is up. */
+    var pendingGameSwitch by mutableStateOf<GameRules?>(null)
+        private set
+
+    /** Set on the first [endRound] of a game, cleared by [startNewGame] — survives restarts
+     *  (unlike the round history itself) so the home screen's "Resume" card can appear again. */
+    private var gameInProgress by mutableStateOf(false)
+
+    val hasGameInProgress: Boolean
+        get() = selectedGame != null && gameInProgress
+
     private var nextId = 1
 
     init {
@@ -46,6 +75,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             if (saved != null) {
                 targetScoreInput = saved.targetScore.toString()
                 saved.playerNames.forEach { addPlayer(name = it) }
+                selectedGame = saved.selectedGameId?.let { GameCatalog.byId(it) }
+                sortMode = runCatching { SortMode.valueOf(saved.sortMode) }.getOrDefault(SortMode.CATEGORY)
+                gameInProgress = saved.gameInProgress
             } else {
                 addPlayer()
                 addPlayer()
@@ -54,15 +86,38 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    /** Debounced autosave of the players list and the target score (not the round history). */
+    private data class PersistSnapshot(
+        val names: List<String>,
+        val target: String,
+        val gameId: String?,
+        val sort: SortMode,
+        val inProgress: Boolean,
+    )
+
+    /** Debounced autosave of the players list, the current objective, the selected game, the
+     *  sort preference and whether that game has rounds played — never the round history. */
     @OptIn(FlowPreview::class)
     private fun persistOnChange() {
         viewModelScope.launch {
-            snapshotFlow { players.map { it.name } to targetScoreInput }
+            snapshotFlow {
+                PersistSnapshot(
+                    names = players.map { it.name },
+                    target = targetScoreInput,
+                    gameId = selectedGame?.id,
+                    sort = sortMode,
+                    inProgress = gameInProgress,
+                )
+            }
                 .debounce(400)
-                .collect { (names, targetRaw) ->
-                    val target = targetRaw.toIntOrNull() ?: return@collect
-                    prefsStore.save(names, target)
+                .collect { snapshot ->
+                    val target = snapshot.target.toIntOrNull() ?: return@collect
+                    prefsStore.save(
+                        playerNames = snapshot.names,
+                        targetScore = target,
+                        selectedGameId = snapshot.gameId,
+                        sortMode = snapshot.sort.name,
+                        gameInProgress = snapshot.inProgress,
+                    )
                 }
         }
     }
@@ -114,6 +169,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             player.rounds.add(RoundEntry(value))
             player.pendingInput = ""
         }
+        gameInProgress = true
     }
 
     fun startNewGame() {
@@ -121,6 +177,49 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             it.rounds.clear()
             it.pendingInput = ""
         }
+        gameInProgress = false
+    }
+
+    /**
+     * Selects a game from the home screen. If a different game is already in progress, this
+     * only arms [pendingGameSwitch] — the caller must show a confirmation dialog and call
+     * [confirmGameSwitch] or [cancelGameSwitch] — rather than switching outright, so a game
+     * never gets silently reset. Re-selecting the same game (the "Resume" card) always goes
+     * straight through.
+     */
+    fun requestSelectGame(game: GameRules) {
+        val current = selectedGame
+        if (current != null && current.id != game.id && hasGameInProgress) {
+            pendingGameSwitch = game
+        } else {
+            applySelectGame(game)
+        }
+    }
+
+    fun confirmGameSwitch() {
+        val game = pendingGameSwitch ?: return
+        startNewGame()
+        applySelectGame(game)
+        pendingGameSwitch = null
+    }
+
+    fun cancelGameSwitch() {
+        pendingGameSwitch = null
+    }
+
+    private fun applySelectGame(game: GameRules) {
+        if (selectedGame?.id != game.id) {
+            targetScoreInput = when (game.endCondition) {
+                EndCondition.TARGET -> game.defaultTarget
+                EndCondition.FIXED_ROUNDS -> game.defaultRounds.takeIf { it > 0 } ?: players.size
+            }.toString()
+        }
+        selectedGame = game
+        screen = Screen.SCORE
+    }
+
+    fun openHome() {
+        screen = Screen.HOME
     }
 
     companion object {

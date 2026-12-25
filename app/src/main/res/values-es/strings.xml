@@ -16,4 +16,21 @@
     <string name="menu_support_github_sponsors">Apoyar al desarrollador (GitHub Sponsors)</string>
     <string name="license_dialog_title">Condiciones de uso</string>
     <string name="license_dialog_close">Cerrar</string>
+    <string name="back_to_home">Volver al inicio</string>
+    <string name="category_score_race">Gana la puntuación más alta</string>
+    <string name="category_low_score">Gana la puntuación más baja</string>
+    <string name="category_tricks_and_bids">Bazas y apuestas</string>
+    <string name="category_teams">Juegos por equipos</string>
+    <string name="sort_by_category">Por categoría</string>
+    <string name="sort_alphabetical">A → Z</string>
+    <string name="resume_game_banner">Reanudar: %1$s</string>
+    <string name="rule_summary_target_highest">Objetivo %1$d · gana el más alto</string>
+    <string name="rule_summary_target_lowest">Termina en %1$d · gana el más bajo</string>
+    <string name="rule_summary_fixed_rounds_highest">%1$d rondas · gana el más alto</string>
+    <string name="rule_summary_fixed_rounds_lowest">%1$d rondas · gana el más bajo</string>
+    <string name="rule_summary_fixed_rounds_players_lowest">Rondas = nº de jugadores · gana el más bajo</string>
+    <string name="switch_game_dialog_title">¿Cambiar de juego?</string>
+    <string name="switch_game_dialog_message">La partida en curso se reiniciará (las puntuaciones vuelven a cero). Los jugadores se conservan.</string>
+    <string name="switch_game_dialog_confirm">Cambiar de juego</string>
+    <string name="switch_game_dialog_cancel">Cancelar</string>
 </resources>

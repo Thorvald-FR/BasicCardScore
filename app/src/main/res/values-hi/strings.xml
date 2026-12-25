@@ -16,4 +16,21 @@
     <string name="menu_support_github_sponsors">डेवलपर को सपोर्ट करें (GitHub Sponsors)</string>
     <string name="license_dialog_title">उपयोग की शर्तें</string>
     <string name="license_dialog_close">बंद करें</string>
+    <string name="back_to_home">होम पर वापस जाएं</string>
+    <string name="category_score_race">सबसे ऊँचा स्कोर जीतता है</string>
+    <string name="category_low_score">सबसे कम स्कोर जीतता है</string>
+    <string name="category_tricks_and_bids">चाल और बोली</string>
+    <string name="category_teams">टीम गेम</string>
+    <string name="sort_by_category">श्रेणी अनुसार</string>
+    <string name="sort_alphabetical">A → Z</string>
+    <string name="resume_game_banner">जारी रखें: %1$s</string>
+    <string name="rule_summary_target_highest">लक्ष्य %1$d · सबसे ऊँचा जीतता है</string>
+    <string name="rule_summary_target_lowest">%1$d पर समाप्त · सबसे कम जीतता है</string>
+    <string name="rule_summary_fixed_rounds_highest">%1$d राउंड · सबसे ऊँचा जीतता है</string>
+    <string name="rule_summary_fixed_rounds_lowest">%1$d राउंड · सबसे कम जीतता है</string>
+    <string name="rule_summary_fixed_rounds_players_lowest">राउंड = खिलाड़ियों की संख्या · सबसे कम जीतता है</string>
+    <string name="switch_game_dialog_title">गेम बदलें?</string>
+    <string name="switch_game_dialog_message">चालू गेम रीसेट हो जाएगा (स्कोर शून्य पर वापस आ जाएंगे)। खिलाड़ी बने रहेंगे।</string>
+    <string name="switch_game_dialog_confirm">गेम बदलें</string>
+    <string name="switch_game_dialog_cancel">रद्द करें</string>
 </resources>

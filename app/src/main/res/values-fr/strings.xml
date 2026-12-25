@@ -16,5 +16,22 @@
     <string name="menu_support_github_sponsors">Soutenir le développeur (GitHub Sponsors)</string>
     <string name="license_dialog_title">Conditions d\'utilisation</string>
     <string name="license_dialog_close">Fermer</string>
+    <string name="back_to_home">Retour à l\'accueil</string>
+    <string name="category_score_race">Course aux points</string>
+    <string name="category_low_score">Le moins de points</string>
+    <string name="category_tricks_and_bids">Plis et paris</string>
+    <string name="category_teams">En équipes</string>
+    <string name="sort_by_category">Par catégorie</string>
+    <string name="sort_alphabetical">A → Z</string>
+    <string name="resume_game_banner">Reprendre : %1$s</string>
+    <string name="rule_summary_target_highest">Objectif %1$d · le plus haut gagne</string>
+    <string name="rule_summary_target_lowest">Fin à %1$d · le plus bas gagne</string>
+    <string name="rule_summary_fixed_rounds_highest">%1$d manches · le plus haut gagne</string>
+    <string name="rule_summary_fixed_rounds_lowest">%1$d manches · le plus bas gagne</string>
+    <string name="rule_summary_fixed_rounds_players_lowest">Manches = nb. de joueurs · le plus bas gagne</string>
+    <string name="switch_game_dialog_title">Changer de jeu ?</string>
+    <string name="switch_game_dialog_message">La partie en cours sera réinitialisée (les scores repartent à zéro). Les joueurs sont conservés.</string>
+    <string name="switch_game_dialog_confirm">Changer de jeu</string>
+    <string name="switch_game_dialog_cancel">Annuler</string>
     <string name="license_text">"Dernière mise à jour : décembre 2026\n\nBasic Card Score est un outil de comptage de points gratuit et non officiel pour les jeux de cartes. Il n\'est ni produit, ni approuvé, ni affilié à l\'éditeur ou au détenteur des droits d\'un jeu de cartes en particulier ; toutes les marques citées appartiennent à leurs propriétaires respectifs.\n\nEn utilisant cette application, vous acceptez ce qui suit :\n\n1. Fournie « en l\'état », sans garantie\nCette application est fournie « en l\'état », sans garantie d\'aucune sorte. Le développeur ne garantit pas l\'absence d\'erreur dans le calcul des scores, des totaux ou la détection de la victoire, et n\'est pas responsable d\'un litige lié à une partie comptée avec cette application.\n\n2. Vos données restent sur votre appareil\nBasic Card Score ne collecte, ne transmet ni ne partage aucune donnée personnelle. Les noms des joueurs et l\'objectif de points sont enregistrés localement sur votre appareil uniquement, afin d\'être repris au prochain démarrage. Désinstaller l\'application supprime définitivement ces données.\n\n3. Pas de compte, pas de publicité, pas d\'achat intégré\nL\'application fonctionne entièrement hors ligne, ne nécessite aucun compte, n\'affiche aucune publicité et ne vend rien depuis l\'application.\n\n4. Public concerné\nCette application ne comporte aucune restriction d\'âge ; elle ne contient aucun contenu sensible.\n\n5. Limitation de responsabilité\nDans la limite autorisée par la loi, le développeur ne pourra être tenu responsable d\'un dommage indirect, accessoire ou consécutif résultant de l\'utilisation de cette application.\n\n6. Modifications\nCes conditions peuvent être mises à jour dans une future version de l\'application ; continuer à l\'utiliser après une mise à jour vaut acceptation des conditions révisées.\n\nQuestions ou retours : utilisez les coordonnées indiquées sur la fiche de l\'application sur le store."</string>
 </resources>
