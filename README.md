@@ -1,12 +1,17 @@
 # Basic Card Score
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/Thorvald-FR/BasicCardScore)](https://github.com/Thorvald-FR/BasicCardScore/releases)
 
 <p align="center"><img src="fastlane/metadata/android/fr-FR/images/phoneScreenshots/1.png" alt="Basic Card Score" width="250"></p>
 
-Application Android pour compter les points de plusieurs jeux de cartes.
+Application Android pour compter les points de plusieurs jeux de cartes — aussi disponible en
+[version web (PWA)](https://thorvald-fr.github.io/BasicCardScore/), voir « Version web (PWA) »
+ci-dessous.
 
-*A small Android app for scoring several card games (English below).*
+*A small Android app for scoring several card games — also available as a [web version
+(PWA)](https://thorvald-fr.github.io/BasicCardScore/), see "Web version (PWA)" below (English
+below).*
 
 ## Fonctionnalités
 
@@ -115,7 +120,7 @@ Les *issues* et *pull requests* sont bienvenues. Le projet reste volontairement 
 
 [Liberapay](https://liberapay.com/Thorvald-FR) · [GitHub Sponsors](https://github.com/sponsors/Thorvald-FR)
 
-Ces liens n'apparaissent que dans la variante **foss** de l'app (GitHub Releases, F-Droid, Obtainium) — la politique de paiement de Google Play interdit tout lien de don externe direct, donc la variante **play** (Google Play) n'en contient aucun. Voir « Variantes (flavors) » ci-dessus.
+Ces liens n'apparaissent que dans la variante **foss** de l'app (GitHub Releases, F-Droid, Obtainium) — la politique de paiement de Google Play interdit tout lien de don externe direct, donc la variante **play** (Google Play) n'en contient aucun. Voir « Variantes (flavors) » ci-dessus. La version web (PWA) les affiche aussi, étant distribuée comme la variante `foss`.
 
 ---
 
@@ -188,7 +193,7 @@ The `-play` APK (`BasicCardScore-vX.Y.Z-play.apk`) is also attached to GitHub Re
 
 [Liberapay](https://liberapay.com/Thorvald-FR) · [GitHub Sponsors](https://github.com/sponsors/Thorvald-FR)
 
-These links only appear in the **foss** flavor (GitHub Releases, F-Droid, Obtainium) — Google Play's payment policy forbids direct external donation links, so the **play** flavor (Google Play) has none. See "Flavors" above.
+These links only appear in the **foss** flavor (GitHub Releases, F-Droid, Obtainium) — Google Play's payment policy forbids direct external donation links, so the **play** flavor (Google Play) has none. See "Flavors" above. The web version (PWA) shows them too, since it's distributed like the `foss` flavor.
 
 ### AI-assisted development
 

@@ -114,6 +114,8 @@ deviné :
 - Skull King — Grandpa Beck's Games, Inc. (marque déposée USPTO confirmée, 2017/2021).
 - Belote — jeu traditionnel, sans éditeur ni détenteur de marque (déjà établi).
 
+**Correction du 2026-12-26** (avant passage du dépôt en public, demande explicite de l'utilisateur après une nouvelle vérification) : Flip 7 → « USAopoly, Inc. (The Op) » (au lieu de « The Op Games ») ; Skyjo → « Magilano (Alexander Bernhardt) » (le nom du créateur, déposant de la marque USPTO, ajouté entre parenthèses plutôt que tranché contre Magilano) ; 6 qui prend! → « AMIGO Spiel + Freizeit » (au lieu de « Amigo Spiele », raison sociale exacte de l'éditeur allemand), édition française Gigamic conservée ; Belote → la précision « sans éditeur ni détenteur de marque » supprimée, ne reste que « jeu traditionnel » (jugée redondante). Liste et titre (« Jeux cités et leurs éditeurs ») mis à jour dans les 9 langues de `about_text`, dans le README (FR/EN) et dans `Version PWA/js/i18n.js` — les trois doivent toujours rester identiques (voir « Internationalisation » dans `CLAUDE.md`).
+
 Texte traduit dans les 9 langues (noms de jeux et d'éditeurs non traduits, comme `logo_title`).
 Testé sur appareil réel : le dialogue s'ouvre depuis le menu ⋮ de l'accueil, affiche le texte
 correctement (défilement si besoin) et se ferme avec "Fermer".
@@ -136,8 +138,36 @@ modèle `GameRules`/`GameCatalog` + règle de victoire généralisée (étape 2)
 navigation + affichage par jeu (Manche X/N, scores négatifs) + mode équipes (étape 3), dialogue
 "À propos" avec marques vérifiées (étape 4), moteur de règles extrait et testé (étape 5). L'app
 gère maintenant réellement 7 jeux de cartes différents, plus seulement Flip 7 comme à l'origine
-du clonage depuis BasicFlipScore (voir « Origine et état actuel » dans `CLAUDE.md` — cette note
-devrait être mise à jour/retirée puisqu'elle ne décrit plus l'état actuel).
+du clonage depuis BasicFlipScore. *(Note résolue le 2026-12-26 : `CLAUDE.md` décrit maintenant
+correctement cet état terminé dans son paragraphe « Origine ».)*
+
+## Passage en public, PWA et release v1.0.0 (2026-12-26) — FAIT
+
+Plan en 6 étapes exécuté en une session, avec deux points d'arrêt explicites (audit avant passage
+en public, tag avant release) :
+
+1. Corrections des mentions de marques (voir ci-dessus) reportées dans l'app, le README et la PWA.
+2. Version/changelog vérifiés (`versionCode = 1`, `versionName = "1.0.0"`), `fastlane/metadata/
+   android/{en-US,fr-FR}/changelogs/1.txt` étoffés (ne contenaient qu'« Initial release. » /
+   « Première version. »), builds release + tests passés, commits poussés.
+3. Audit de **tout** l'historique git (pas seulement HEAD) pour secrets/données personnelles —
+   rien trouvé, aucune réécriture d'historique nécessaire.
+4. Dépôt passé en public (`gh repo edit --visibility public`), description + topics posés.
+5. PWA (`Version PWA/`, déjà créée dans une session précédente) déployée sur GitHub Pages via
+   `.github/workflows/pages.yml` — voir « Version PWA (web) » dans `CLAUDE.md` pour le détail
+   technique (manifest/service worker sous le sous-chemin `/BasicCardScore/`, stratégie de cache,
+   bandeau d'installation, script `check_i18n.py`).
+6. Tag `v1.0.0` créé par l'utilisateur (jamais par Claude, point d'arrêt explicite) une fois les 4
+   secrets de signature confirmés présents — `release.yml` a construit et publié les APK `foss`/
+   `play` signés.
+
+Corrections faites après coup sur ce même socle : bug du bandeau d'installation PWA (clés de
+traduction `install_banner_*` absentes de toutes les langues, affichait la clé brute — voir
+« Version PWA (web) » dans `CLAUDE.md`), mise à jour des actions GitHub dépréciées dans
+`release.yml` (`checkout@v4`→`v7`, `setup-java@v4`→`v6`, `action-gh-release@v2`→`v3`).
+
+**Captures d'écran du store toujours à refaire** (voir section suivante) — pas traité par ce
+rollout, qui ne touchait pas aux métadonnées store F-Droid/Play.
 
 **Captures d'écran du store à refaire (`fastlane/metadata/android/{en-US,fr-FR}/images/`)** :
 les 4 `phoneScreenshots/{1,2,3,4}.png` actuels (identiques dans les deux langues) et sans doute
