@@ -169,20 +169,35 @@ traduction `install_banner_*` absentes de toutes les langues, affichait la clé 
 **Captures d'écran du store toujours à refaire** (voir section suivante) — pas traité par ce
 rollout, qui ne touchait pas aux métadonnées store F-Droid/Play.
 
-**Captures d'écran du store à refaire (`fastlane/metadata/android/{en-US,fr-FR}/images/`)** :
-les 4 `phoneScreenshots/{1,2,3,4}.png` actuels (identiques dans les deux langues) et sans doute
-`featureGraphic.png` sont **entièrement obsolètes** — ce sont encore des captures de
-*BasicFlipScore* d'avant le clonage : nom affiché "Basic Flip Score", sous-titre "score counter
-for Flip 7", aucun écran d'accueil (l'app ouvrait directement sur un score à 4 joueurs nommés
-Pierre/Paul/Jacques/Luc), texte de victoire au singulier ("Paul won the game!", pas de gestion de
-l'égalité), bouton "New game" non localisé. Aucun rapport avec l'app multi-jeux actuelle. À
-refaire entièrement, en couvrant au minimum :
-1. L'écran d'accueil (`HomeScreen`) groupé par catégorie — c'est la toute première chose vue à
-   l'ouverture maintenant, ça doit être la première capture.
-2. Un écran de score TARGET classique (ex. Flip 7 ou Skyjo) en cours de partie.
-3. Un écran de score FIXED_ROUNDS affichant "Manche X/N" (ex. Skull King ou Papayoo).
-4. L'écran de victoire avec le podium (3+ joueurs) et les paillettes.
-5. Éventuellement le mode équipes (Belote, champ "membres") et/ou le dialogue "À propos", si une
-   5e/6e capture est possible côté store.
-Pas fait dans cette session (travail de design/mise en page marketing, pas une vérification de
-règles) — à traiter comme une tâche à part sur demande explicite de l'utilisateur.
+**Captures d'écran du store refaites (2026-12-26) — FAIT** : les captures
+`fastlane/metadata/android/{en-US,fr-FR}/images/` (obsolètes, encore "Basic Flip Score" d'avant le
+clonage — voir l'historique de cette section ci-avant) ont été entièrement remplacées par des
+captures réelles de l'app actuelle, prises sur l'appareil Xiaomi connecté (`adb shell input` +
+`uiautomator dump` pour piloter l'app, rognage automatique de la barre de statut/navigation),
+dans les deux langues (`en-US` et `fr-FR`), joueurs "Alex"/"Sam"/"Jo" :
+1. `phoneScreenshots/1.png` — écran d'accueil groupé par catégorie, partie fraîche (pas de bannière
+   « Reprendre »).
+2. `phoneScreenshots/2.png` — Flip 7 (TARGET) en cours, 2 manches jouées, 3 joueurs.
+3. `phoneScreenshots/3.png` — Skull King (FIXED_ROUNDS) en cours, 3 manches jouées, scores négatifs
+   affichés.
+4. `phoneScreenshots/4.png` — écran de victoire Flip 7 avec bannière, paillettes et podium 3 joueurs.
+5. `phoneScreenshots/5.png` — Belote en mode équipes ("Nord-Sud"/"Est-Ouest", champ « membres »,
+   case à cocher "Belote" cochée).
+6. `phoneScreenshots/6.png` — Skyjo (TARGET, le plus bas gagne) en cours, score négatif affiché.
+7. `phoneScreenshots/7.png` — **montage** composite (nouveau, demandé en plus des captures
+   standard) : les 4 écrans de jeu ci-dessus recadrés en grille 2×2 sous le titre « 7 jeux de
+   cartes, un seul compteur » / « 7 card games, one scorekeeper », pour illustrer la variété des
+   jeux en un seul visuel.
+`featureGraphic.png` (les deux langues, `fr-FR` n'en avait pas jusqu'ici) également refait : logo
+actuel (extrait pixel-perfect d'une vraie capture plutôt que redessiné à la main) + nom + sous-titre
+localisé, sur le fond encre du thème sombre.
+
+**Écart doc/code trouvé en capturant la copie d'écran FIXED_ROUNDS** : `CLAUDE.md` et ce fichier
+décrivaient un libellé « Manche X/N » en pleine largeur une fois une manche jouée pour les jeux
+FIXED_ROUNDS (Skull King, Papayoo). Le code réel (`ScoreScreen.kt`) n'affiche jamais ça : c'est
+systématiquement la même mise en page à deux champs côte à côte que pour TARGET (« Nombre de
+manches » + un compteur « Tours joués » séparé, jamais fusionnés) — `rounds_played_label` (« Tours
+joués ») est utilisé indifféremment des deux côtés, et la clé `round_progress_label` (`%1$d`/`%2$d`,
+censée produire "Manche X/N") n'est référencée nulle part dans le code Kotlin : ressource morte.
+Capturé tel quel (comportement réel, pas la description obsolète) — à corriger (documentation ou
+implémentation, au choix de l'utilisateur) lors d'une prochaine session.
