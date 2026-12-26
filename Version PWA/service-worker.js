@@ -1,6 +1,16 @@
-// Minimal offline cache, cache-first for this app's own static files — no network dependency,
+// Minimal offline cache for this app's own static files — no network dependency,
 // same "works fully offline" guarantee as the Android app (see CLAUDE.md's license_text).
-const CACHE_NAME = 'basic-card-score-v1';
+//
+// Network-first, falling back to cache: online, every load fetches the latest files and
+// refreshes the cache, so a deploy reaches users on their very next load without needing a
+// manual cache-busting step. Offline, the last successfully fetched (or pre-cached) copy is
+// served instead, so the app keeps working with no network at all after a first visit.
+//
+// Bump CACHE_NAME on every deploy that changes any file under ASSETS. The browser only checks
+// for a new service-worker.js (and discards old caches, see 'activate' below) when this file's
+// bytes change — if CACHE_NAME stays the same, a stale pre-install cache could be served to a
+// user who never goes online again before the old entry is overwritten by the fetch handler.
+const CACHE_NAME = 'basic-card-score-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -35,15 +45,12 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          return response;
-        })
-        .catch(() => cached);
-    }),
+    fetch(event.request)
+      .then((response) => {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        return response;
+      })
+      .catch(() => caches.match(event.request)),
   );
 });
