@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="logo_subtitle">penghitung skor untuk permainan kartu</string>
+    <string name="logo_subtitle_compact">penghitung skor</string>
     <string name="target_score_label">Skor target</string>
+    <string name="target_score_label_lowest">Permainan berakhir di</string>
     <string name="rounds_played_label">Ronde dimainkan</string>
     <string name="rounds_count_label">Jumlah ronde</string>
     <string name="player_name_default">Pemain %1$d</string>

@@ -196,8 +196,33 @@ localisé, sur le fond encre du thème sombre.
 décrivaient un libellé « Manche X/N » en pleine largeur une fois une manche jouée pour les jeux
 FIXED_ROUNDS (Skull King, Papayoo). Le code réel (`ScoreScreen.kt`) n'affiche jamais ça : c'est
 systématiquement la même mise en page à deux champs côte à côte que pour TARGET (« Nombre de
-manches » + un compteur « Tours joués » séparé, jamais fusionnés) — `rounds_played_label` (« Tours
-joués ») est utilisé indifféremment des deux côtés, et la clé `round_progress_label` (`%1$d`/`%2$d`,
-censée produire "Manche X/N") n'est référencée nulle part dans le code Kotlin : ressource morte.
+manches » + un compteur « Manches jouées » séparé, jamais fusionnés) — `rounds_played_label` est
+utilisé indifféremment des deux côtés, et la clé `round_progress_label` (`%1$d`/`%2$d`, censée
+produire "Manche X/N") n'est référencée nulle part dans le code Kotlin : ressource morte.
 Capturé tel quel (comportement réel, pas la description obsolète) — à corriger (documentation ou
 implémentation, au choix de l'utilisateur) lors d'une prochaine session.
+
+**Corrections d'interface avant la v1.0.0 (2026-12-26) — FAIT**, demandées par l'utilisateur après
+relecture des captures ci-dessus :
+1. Le sous-titre (`logo_subtitle`, affiché à côté du logo) passait sur deux lignes dans certaines
+   langues sur l'écran de score (moins de place qu'à l'accueil à cause de la flèche retour). Ajout
+   d'une nouvelle ressource `logo_subtitle_compact` (« compteur de points » / "score counter",
+   sans le "pour jeux de cartes"/"for card games") dans les 9 langues + côté PWA (`i18n.js`),
+   utilisée uniquement sur l'écran de score (`AppLogo(compact = true)` en Kotlin,
+   `logoHtml(true)` en JS) ; l'accueil garde le sous-titre complet. `maxLines = 1` +
+   `TextOverflow.Ellipsis` ajouté par sécurité (Kotlin) et `white-space: nowrap` +
+   `text-overflow: ellipsis` + `min-width: 0` sur `.logo-row`/`.logo-text` (CSS) pour ne plus
+   jamais wrapper même si une traduction future est trop longue.
+2. Incohérence de vocabulaire trouvée **uniquement en français** (les 8 autres langues étaient déjà
+   cohérentes — vérifié explicitement) : `rounds_count_label` disait déjà « Nombre de manches »
+   mais `rounds_played_label` disait « Tours joués » et `end_round` disait « Fin de tour ».
+   Renommés en « Manches jouées » et « Fin de manche » (`values-fr/strings.xml` + PWA `i18n.js`).
+3. Pour les jeux TARGET où le plus bas gagne (Skyjo, 6 qui prend — `WinDirection.LOWEST`), le
+   champ au-dessus de l'objectif disait « Objectif de points » comme les jeux où le plus haut
+   gagne, ce qui prêtait à confusion (un score plus bas que l'« objectif » est une victoire, pas un
+   échec). Nouvelle ressource `target_score_label_lowest` (« Fin de partie à » / "Game ends at",
+   dans les 9 langues + PWA), utilisée à la place de `target_score_label` quand
+   `game.winDirection == LOWEST` (Kotlin : `ScoreScreen.kt` ; JS : `app.js` `renderScoreHtml`).
+   Papayoo (LOWEST mais FIXED_ROUNDS) n'est pas concerné, il utilise `rounds_count_label`.
+Vérifié sur l'appareil réel (écran Skyjo en français) et dans Edge headless (PWA, français et
+anglais) avant commit — voir capture montrée à l'utilisateur dans la conversation.

@@ -110,7 +110,7 @@ fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    AppLogo()
+                    AppLogo(compact = true)
                 }
             }
 
@@ -144,7 +144,13 @@ fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
                     } else {
                         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
                             TargetScoreField(
-                                label = stringResource(R.string.target_score_label),
+                                label = stringResource(
+                                    if (game?.winDirection == WinDirection.LOWEST) {
+                                        R.string.target_score_label_lowest
+                                    } else {
+                                        R.string.target_score_label
+                                    },
+                                ),
                                 viewModel = viewModel,
                                 locked = isGameOver,
                                 modifier = Modifier.weight(1f),

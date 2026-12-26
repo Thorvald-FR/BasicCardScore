@@ -7,7 +7,9 @@
     <string name="launcher_label">Card Score</string>
     <string name="logo_title">Basic Card Score</string>
     <string name="logo_subtitle">score counter for card games</string>
+    <string name="logo_subtitle_compact">score counter</string>
     <string name="target_score_label">Target score</string>
+    <string name="target_score_label_lowest">Game ends at</string>
     <string name="rounds_played_label">Rounds played</string>
     <string name="rounds_count_label">Number of rounds</string>
     <string name="player_name_default">Player %1$d</string>

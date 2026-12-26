@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="logo_subtitle">कार्ड गेम के लिए स्कोर काउंटर</string>
+    <string name="logo_subtitle_compact">स्कोर काउंटर</string>
     <string name="target_score_label">लक्ष्य स्कोर</string>
+    <string name="target_score_label_lowest">खेल समाप्ति स्कोर</string>
     <string name="rounds_played_label">खेले गए राउंड</string>
     <string name="rounds_count_label">राउंड की संख्या</string>
     <string name="player_name_default">खिलाड़ी %1$d</string>

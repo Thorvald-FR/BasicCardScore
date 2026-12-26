@@ -343,13 +343,13 @@ function render() {
   else wireScore();
 }
 
-function logoHtml() {
+function logoHtml(compact = false) {
   return `
     <div class="logo-row">
       <img class="logo-mark" src="icons/icon-192.png" alt="" />
       <div class="logo-text">
         <p class="logo-title">${t('logo_title')}</p>
-        <p class="logo-subtitle">${t('logo_subtitle')}</p>
+        <p class="logo-subtitle">${t(compact ? 'logo_subtitle_compact' : 'logo_subtitle')}</p>
       </div>
     </div>`;
 }
@@ -555,7 +555,12 @@ function renderScoreHtml() {
   let targetRow = '';
   if (game) {
     const isDynamicRounds = game.endCondition === 'fixed_rounds' && game.defaultRounds === 0;
-    const label = game.endCondition === 'fixed_rounds' ? t('rounds_count_label') : t('target_score_label');
+    const label =
+      game.endCondition === 'fixed_rounds'
+        ? t('rounds_count_label')
+        : game.winDirection === 'lowest'
+          ? t('target_score_label_lowest')
+          : t('target_score_label');
     const locked = gameOver || (game.endCondition === 'fixed_rounds' && isDynamicRounds);
     targetRow = `
       <p class="game-title">${escapeHtml(game.displayName)}</p>
@@ -609,7 +614,7 @@ function renderScoreHtml() {
   return `
     <div class="score-top-row">
       <button class="icon-button" id="btn-back" aria-label="${t('back_to_home')}">${ICONS.back}</button>
-      ${logoHtml()}
+      ${logoHtml(true)}
     </div>
     ${targetRow}
     ${bannerHtml}

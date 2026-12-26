@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="logo_subtitle">счётчик очков для карточных игр</string>
+    <string name="logo_subtitle_compact">счётчик очков</string>
     <string name="target_score_label">Целевой счёт</string>
+    <string name="target_score_label_lowest">Конец игры на</string>
     <string name="rounds_played_label">Сыграно раундов</string>
     <string name="rounds_count_label">Количество раундов</string>
     <string name="player_name_default">Игрок %1$d</string>

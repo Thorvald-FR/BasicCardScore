@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="logo_subtitle">contador de puntos para juegos de cartas</string>
+    <string name="logo_subtitle_compact">contador de puntos</string>
     <string name="target_score_label">Puntuación objetivo</string>
+    <string name="target_score_label_lowest">Fin de partida en</string>
     <string name="rounds_played_label">Rondas jugadas</string>
     <string name="rounds_count_label">Número de rondas</string>
     <string name="player_name_default">Jugador %1$d</string>

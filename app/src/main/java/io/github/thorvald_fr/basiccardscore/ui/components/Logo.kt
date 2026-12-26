@@ -40,7 +40,7 @@ import io.github.thorvald_fr.basiccardscore.ui.theme.Ink
  * the `ic_launcher_foreground` PNGs under `res/mipmap-xxx`).
  */
 @Composable
-fun AppLogo(modifier: Modifier = Modifier) {
+fun AppLogo(modifier: Modifier = Modifier, compact: Boolean = false) {
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
@@ -76,9 +76,13 @@ fun AppLogo(modifier: Modifier = Modifier) {
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = stringResource(R.string.logo_subtitle),
+                text = stringResource(
+                    if (compact) R.string.logo_subtitle_compact else R.string.logo_subtitle,
+                ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }

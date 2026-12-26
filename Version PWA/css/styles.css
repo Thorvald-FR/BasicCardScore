@@ -77,6 +77,8 @@ button {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
+  flex: 1;
 }
 
 .logo-mark {
@@ -87,12 +89,20 @@ button {
   flex-shrink: 0;
 }
 
+.logo-text {
+  min-width: 0;
+  flex: 1;
+}
+
 .logo-text .logo-title {
   font-weight: 900;
   font-size: 22px;
   letter-spacing: -0.5px;
   color: var(--on-bg);
   margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .logo-text .logo-subtitle {
@@ -100,6 +110,9 @@ button {
   font-size: 14px;
   color: var(--on-surface-variant);
   margin: 2px 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ---------- Header row (home + score) ---------- */

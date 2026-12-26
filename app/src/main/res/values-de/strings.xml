@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="logo_subtitle">Punktezähler für Kartenspiele</string>
+    <string name="logo_subtitle_compact">Punktezähler</string>
     <string name="target_score_label">Zielpunktzahl</string>
+    <string name="target_score_label_lowest">Spiel endet bei</string>
     <string name="rounds_played_label">Gespielte Runden</string>
     <string name="rounds_count_label">Anzahl der Runden</string>
     <string name="player_name_default">Spieler %1$d</string>
