@@ -121,7 +121,7 @@ private fun BeloteTeamHeader(team: PlayerState, isWinner: Boolean, isLocked: Boo
         isLocked -> MaterialTheme.colorScheme.onSurfaceVariant
         else -> MaterialTheme.colorScheme.onBackground
     }
-    Column(modifier = modifier) {
+    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         BasicTextField(
             value = team.name,
             onValueChange = { team.name = it },
@@ -131,6 +131,7 @@ private fun BeloteTeamHeader(team: PlayerState, isWinner: Boolean, isLocked: Boo
                 color = nameColor,
                 fontSize = 18.sp,
                 fontWeight = if (isWinner) FontWeight.Black else FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
             ),
             cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
             modifier = Modifier.fillMaxWidth(),
@@ -182,7 +183,7 @@ private fun BeloteRoundRow(
     onBeloteToggle: (PlayerState, Int) -> Unit,
 ) {
     val color = RoundColors[index % RoundColors.size]
-    Row(modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
+    Row(modifier = Modifier.fillMaxWidth().padding(vertical = 1.dp)) {
         BeloteScoreCell(
             entry = teamA.rounds[index],
             color = color,
@@ -264,7 +265,7 @@ private fun BelotePendingRow(
     onScoreChange: (PlayerState, String) -> Unit,
     onBeloteToggle: (PlayerState) -> Unit,
 ) {
-    Row(modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
+    Row(modifier = Modifier.fillMaxWidth().padding(vertical = 1.dp)) {
         BelotePendingCell(
             player = teamA,
             onTextChange = { onScoreChange(teamA, it) },
