@@ -49,6 +49,20 @@ Empreinte SHA-256 du certificat de signature, pour vérifier l'APK téléchargé
 
 Vérification : `apksigner verify --print-certs BasicCardScore-vX.Y.Z.apk` (ligne « certificate SHA-256 digest »).
 
+## Version web (PWA)
+
+Une version web (Progressive Web App) de l'application, fonctionnellement identique à l'app Android, est disponible à l'adresse :
+
+**https://thorvald-fr.github.io/BasicCardScore/**
+
+Entièrement hors ligne après la première visite (aucun traqueur, aucune police ni bibliothèque chargée depuis un CDN externe — tout est servi depuis ce dépôt), installable comme une app sur mobile et sur ordinateur :
+
+- **Android (Chrome)** : ouvrir le lien ci-dessus, puis menu ⋮ → « Installer l'application » (ou « Ajouter à l'écran d'accueil »).
+- **iPhone/iPad (Safari)** : ouvrir le lien ci-dessus, puis bouton Partager → « Sur l'écran d'accueil ».
+- **PC (Chrome/Edge)** : ouvrir le lien ci-dessus, puis cliquer sur l'icône d'installation dans la barre d'adresse.
+
+Le code source de cette version se trouve dans [`Version PWA/`](Version%20PWA/), déployée automatiquement sur GitHub Pages par [`.github/workflows/pages.yml`](.github/workflows/pages.yml) à chaque modification poussée sur `master`.
+
 ## Build
 
 Projet Gradle Kotlin/Compose, un seul module `:app`.
@@ -140,6 +154,20 @@ Basic Card Score is an independent, unofficial scorekeeping tool. It is not prod
 Signing certificate SHA-256 fingerprint, to verify the downloaded APK: same keystore as BasicFlipScore, of which this project is a clone — `2a51e5addf7fb326ab74a92a38f2268de996a0a90241018b85d5fe03b123b687`.
 
 Verification: `apksigner verify --print-certs BasicCardScore-vX.Y.Z.apk` (the "certificate SHA-256 digest" line).
+
+### Web version (PWA)
+
+A web version (Progressive Web App) of the app, functionally identical to the Android app, is available at:
+
+**https://thorvald-fr.github.io/BasicCardScore/**
+
+Fully usable offline after the first visit (no tracker, no font or library loaded from an external CDN — everything is served from this repo), installable like an app on mobile and desktop:
+
+- **Android (Chrome)**: open the link above, then menu ⋮ → "Install app" (or "Add to Home screen").
+- **iPhone/iPad (Safari)**: open the link above, then the Share button → "Add to Home Screen".
+- **PC (Chrome/Edge)**: open the link above, then click the install icon in the address bar.
+
+The source for this version lives in [`Version PWA/`](Version%20PWA/), deployed automatically to GitHub Pages by [`.github/workflows/pages.yml`](.github/workflows/pages.yml) on every push to `master` that changes it.
 
 ### Flavors
 
