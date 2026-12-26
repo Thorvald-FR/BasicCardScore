@@ -85,6 +85,7 @@ fun PlayerRow(
                     color = nameColor,
                     fontSize = 20.sp,
                     fontWeight = if (isWinner) FontWeight.Black else FontWeight.SemiBold,
+                    textAlign = TextAlign.Center,
                 ),
                 cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                 modifier = Modifier.weight(1f),

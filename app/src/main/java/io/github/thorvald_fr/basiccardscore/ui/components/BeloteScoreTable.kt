@@ -44,6 +44,15 @@ import io.github.thorvald_fr.basiccardscore.ui.theme.RoundColors
 
 private val BELOTE_CHECKBOX_WIDTH = 40.dp
 
+/** A Belote deal always totals 162 points between the two teams, except for a declared "capot"
+ *  (252, one side sweeping every trick) — so a round score can never exceed 162 unless it's
+ *  exactly 252. Empty input is always valid (a round not yet scored). */
+private fun isValidBeloteRoundScore(sanitized: String): Boolean {
+    if (sanitized.isEmpty()) return true
+    val value = sanitized.toIntOrNull() ?: return false
+    return value <= 162 || value == 252
+}
+
 /**
  * Belote's own score layout (see [io.github.thorvald_fr.basiccardscore.ui.games.GameRules.hasBeloteBonus]),
  * used instead of the generic [PlayerRow] for the one game that needs it: points in columns
@@ -221,7 +230,10 @@ private fun BeloteScoreCell(
                 CompositionLocalProvider(LocalContentColor provides Ink) {
                     BasicTextField(
                         value = entry.text,
-                        onValueChange = { onTextChange(sanitizeScoreInput(it, allowNegative = false, maxDigits = 3)) },
+                        onValueChange = {
+                            val sanitized = sanitizeScoreInput(it, allowNegative = false, maxDigits = 3)
+                            if (isValidBeloteRoundScore(sanitized)) onTextChange(sanitized)
+                        },
                         singleLine = true,
                         textStyle = TextStyle(
                             color = Ink,
@@ -305,7 +317,10 @@ private fun BelotePendingCell(
             CompositionLocalProvider(LocalContentColor provides textColor) {
                 BasicTextField(
                     value = player.pendingInput,
-                    onValueChange = { onTextChange(sanitizeScoreInput(it, allowNegative = false)) },
+                    onValueChange = {
+                        val sanitized = sanitizeScoreInput(it, allowNegative = false, maxDigits = 3)
+                        if (isValidBeloteRoundScore(sanitized)) onTextChange(sanitized)
+                    },
                     singleLine = true,
                     textStyle = TextStyle(
                         color = textColor,
