@@ -226,3 +226,25 @@ relecture des captures ci-dessus :
    Papayoo (LOWEST mais FIXED_ROUNDS) n'est pas concerné, il utilise `rounds_count_label`.
 Vérifié sur l'appareil réel (écran Skyjo en français) et dans Edge headless (PWA, français et
 anglais) avant commit — voir capture montrée à l'utilisateur dans la conversation.
+
+**Captures d'écran du store re-refaites (2026-12-27) — FAIT**, demandé explicitement par
+l'utilisateur (« Refais tous les screens ») car les 3 corrections d'interface ci-dessus changent du
+texte visible sur plusieurs des captures prises le 2026-12-26 (sous-titre, « Manches jouées »/« Fin
+de manche », « Fin de partie à » pour Skyjo) — les captures `bc845cb` étaient donc devenues
+obsolètes. Même méthode que la fois précédente (appareil Xiaomi réel, `adb shell input`,
+rognage `(0, 102, largeur, 2276)`), mêmes joueurs "Alex"/"Sam"/"Jo", nouvelles valeurs de points
+pour varier visuellement (Flip 7 : 87/65/52 puis 68/92/71 puis 78/50/40 ; Skull King : 40/-10/30 ;
+Belote : 46+bonus/116 ; Skyjo : -2/15/8) :
+1-6. Mêmes 6 écrans que la liste du 2026-12-26 ci-dessus (accueil, Flip 7 en cours, Skull King en
+   cours, victoire Flip 7 + podium, Belote équipes, Skyjo en cours), recapturés dans les deux
+   langues — `phoneScreenshots/1.png` (accueil) s'est avéré pixel-identique à l'ancienne capture
+   (aucune des 3 corrections ne touche l'écran d'accueil) et n'a donc pas changé malgré la
+   recapture.
+7. Montage reconstruit à partir de 4 des captures fraîches (accueil, Flip 7 victoire+podium, Skyjo,
+   Belote — sélection différente de celle du 2026-12-26, qui prenait les 4 écrans de jeu sans
+   l'accueil) plutôt que des 7 captures de capture d'écran brutes : bannière de titre colorée
+   (jaune/sarcelle/orange/rouge, couleurs `CardYellow`/`CardTeal`/`CardOrange`/`CardRed` du thème)
+   par tuile au lieu du bandeau de titre unique précédent, grille 2×2, hauteur de chaque tuile
+   ajustée au contenu réel (pas de bande vide en bas).
+Pas de nouveau tag `vX.Y.Z` (seules les métadonnées store changent, pas le code ni la
+`versionCode`).
