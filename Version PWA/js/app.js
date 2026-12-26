@@ -68,7 +68,9 @@ function joinNames(names) {
       // fall through to manual join below
     }
   }
-  return `${names.slice(0, -1).join(', ')} ${t('and_word') || '&'} ${names[names.length - 1]}`;
+  // Last-resort join for the handful of browsers without Intl.ListFormat — no translated key,
+  // kept ASCII-safe on purpose (never reached by any currently supported browser).
+  return `${names.slice(0, -1).join(', ')} & ${names[names.length - 1]}`;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1051,32 +1053,89 @@ function startSparkles(canvas) {
 // PWA install prompt + service worker
 // ---------------------------------------------------------------------------------------------
 
+const INSTALL_BANNER_DISMISSED_KEY = 'basicCardScore.installBannerDismissed';
+
+function isInstallBannerDismissed() {
+  try {
+    return window.localStorage.getItem(INSTALL_BANNER_DISMISSED_KEY) === '1';
+  } catch (err) {
+    return false; // private browsing / storage disabled — banner may reappear, acceptable.
+  }
+}
+
+function setInstallBannerDismissed() {
+  try {
+    window.localStorage.setItem(INSTALL_BANNER_DISMISSED_KEY, '1');
+  } catch (err) {
+    // ignore — nothing we can do if storage is unavailable.
+  }
+}
+
+function isStandaloneDisplay() {
+  return (
+    (typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches) ||
+    window.navigator.standalone === true // legacy iOS Safari flag
+  );
+}
+
+function isIosDevice() {
+  return /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase());
+}
+
+function setInstallBannerSpace(px) {
+  document.documentElement.style.setProperty('--install-banner-space', `${px}px`);
+}
+
+function hideInstallBanner(banner) {
+  banner.remove();
+  setInstallBannerSpace(0);
+}
+
 let deferredInstallPrompt = null;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
-  showInstallBanner();
+  showInstallBanner('prompt');
 });
 
-function showInstallBanner() {
+// Safari never fires beforeinstallprompt — show a translated "Share → Add to Home Screen" hint
+// instead, once the page has loaded, under the same dismissed/already-installed guards.
+if (isIosDevice()) {
+  window.addEventListener('load', () => showInstallBanner('ios-hint'));
+}
+
+function showInstallBanner(mode) {
+  if (isStandaloneDisplay() || isInstallBannerDismissed()) return;
   if (document.getElementById('install-banner')) return;
+
   const banner = document.createElement('div');
   banner.className = 'install-banner';
   banner.id = 'install-banner';
+  const actionHtml =
+    mode === 'prompt'
+      ? `<button id="install-accept">${t('install_banner_action')}</button>`
+      : `<span class="install-banner-hint">${t('install_banner_ios_hint')}</span>`;
   banner.innerHTML = `
-    <span>${t('install_banner_text') || 'Install this app?'}</span>
-    <button id="install-accept">${t('install_banner_action') || 'Install'}</button>
-    <button class="dismiss" id="install-dismiss">${ICONS.close}</button>`;
+    <span>${t('install_banner_text')}</span>
+    ${actionHtml}
+    <button class="dismiss" id="install-dismiss" aria-label="${t('license_dialog_close')}">${ICONS.close}</button>`;
   document.body.appendChild(banner);
-  document.getElementById('install-accept').addEventListener('click', async () => {
-    banner.remove();
-    if (deferredInstallPrompt) {
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-    }
+  setInstallBannerSpace(banner.offsetHeight + 16);
+
+  if (mode === 'prompt') {
+    document.getElementById('install-accept').addEventListener('click', async () => {
+      hideInstallBanner(banner);
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      }
+    });
+  }
+  document.getElementById('install-dismiss').addEventListener('click', () => {
+    setInstallBannerDismissed();
+    hideInstallBanner(banner);
   });
-  document.getElementById('install-dismiss').addEventListener('click', () => banner.remove());
 }
 
 if ('serviceWorker' in navigator) {

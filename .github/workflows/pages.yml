@@ -24,6 +24,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Check PWA translations (keys used vs. defined, parity with the Android app)
+        run: python3 "Version PWA/scripts/check_i18n.py"
+
+      - name: Stamp service worker cache name with the commit SHA
+        run: |
+          short_sha="${GITHUB_SHA:0:7}"
+          sed -i "s/__COMMIT__/${short_sha}/" "Version PWA/service-worker.js"
+          grep -F "CACHE_NAME = 'bcs-1.0.0-${short_sha}'" "Version PWA/service-worker.js"
+
       - name: Configure Pages
         uses: actions/configure-pages@v6
 

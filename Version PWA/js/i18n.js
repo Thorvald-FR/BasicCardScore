@@ -1,5 +1,8 @@
 window.I18N = {
   "en": {
+    "install_banner_text": "Install Basic Card Score on your home screen",
+    "install_banner_action": "Install",
+    "install_banner_ios_hint": "Tap Share, then \"Add to Home Screen\"",
     "app_name": "Basic Card Score",
     "launcher_label": "Card Score",
     "logo_title": "Basic Card Score",
@@ -49,6 +52,9 @@ window.I18N = {
     "about_text": "Basic Card Score is an independent, unofficial scorekeeping tool. It is not produced, endorsed, licensed or affiliated by the publishers of the card games listed below. All related trademarks and card game names belong to their respective owners.\n\nGames mentioned and their publishers\n\n• Flip 7 — USAopoly, Inc. (The Op)\n• Uno — Mattel\n• Skyjo — Magilano (Alexander Bernhardt)\n• 6 qui prend! — AMIGO Spiel + Freizeit (French edition: Gigamic)\n• Papayoo — Gigamic\n• Skull King — Grandpa Beck's Games\n• Belote — traditional game"
   },
   "fr": {
+    "install_banner_text": "Installer Basic Card Score sur l'écran d'accueil",
+    "install_banner_action": "Installer",
+    "install_banner_ios_hint": "Appuyez sur Partager, puis « Sur l'écran d'accueil »",
     "logo_subtitle": "compteur de points pour jeux de cartes",
     "target_score_label": "Objectif de points",
     "rounds_played_label": "Tours joués",
@@ -98,6 +104,9 @@ window.I18N = {
     "logo_title": "Basic Card Score"
   },
   "de": {
+    "install_banner_text": "Basic Card Score zum Startbildschirm hinzufügen",
+    "install_banner_action": "Installieren",
+    "install_banner_ios_hint": "Tippen Sie auf Teilen, dann auf „Zum Home-Bildschirm“",
     "logo_subtitle": "Punktezähler für Kartenspiele",
     "target_score_label": "Zielpunktzahl",
     "rounds_played_label": "Gespielte Runden",
@@ -147,6 +156,9 @@ window.I18N = {
     "license_text": "Last updated: December 2026\n\nBasic Card Score is a free, unofficial scorekeeping tool for card games. It is not produced, endorsed, or affiliated with the publisher or rights holder of any specific card game; all related trademarks belong to their respective owners.\n\nBy using this app, you agree to the following:\n\n1. As-is, no warranty\nThis app is provided \"as is\", without warranty of any kind. The developer makes no guarantee that scores, totals or win detection are error-free, and is not responsible for any dispute arising from a game scored with this app.\n\n2. Your data stays on your device\nBasic Card Score does not collect, transmit or share any personal data. Player names and the target score are saved locally on your device only, so they're there the next time you open the app. Uninstalling the app deletes this data permanently.\n\n3. No account, no ads, no in-app purchases\nThe app works fully offline and does not require an account, display ads, or sell anything within the app.\n\n4. Age suitability\nThis app has no age restriction; it contains no objectionable content.\n\n5. Limitation of liability\nTo the fullest extent permitted by law, the developer shall not be liable for any indirect, incidental or consequential damages arising from the use of this app.\n\n6. Changes\nThese terms may be updated in future versions of the app; continued use after an update means you accept the revised terms.\n\nQuestions or feedback: use the contact details on the app's store listing."
   },
   "es": {
+    "install_banner_text": "Instalar Basic Card Score en tu pantalla de inicio",
+    "install_banner_action": "Instalar",
+    "install_banner_ios_hint": "Toca Compartir y luego «Añadir a pantalla de inicio»",
     "logo_subtitle": "contador de puntos para juegos de cartas",
     "target_score_label": "Puntuación objetivo",
     "rounds_played_label": "Rondas jugadas",
@@ -196,6 +208,9 @@ window.I18N = {
     "license_text": "Last updated: December 2026\n\nBasic Card Score is a free, unofficial scorekeeping tool for card games. It is not produced, endorsed, or affiliated with the publisher or rights holder of any specific card game; all related trademarks belong to their respective owners.\n\nBy using this app, you agree to the following:\n\n1. As-is, no warranty\nThis app is provided \"as is\", without warranty of any kind. The developer makes no guarantee that scores, totals or win detection are error-free, and is not responsible for any dispute arising from a game scored with this app.\n\n2. Your data stays on your device\nBasic Card Score does not collect, transmit or share any personal data. Player names and the target score are saved locally on your device only, so they're there the next time you open the app. Uninstalling the app deletes this data permanently.\n\n3. No account, no ads, no in-app purchases\nThe app works fully offline and does not require an account, display ads, or sell anything within the app.\n\n4. Age suitability\nThis app has no age restriction; it contains no objectionable content.\n\n5. Limitation of liability\nTo the fullest extent permitted by law, the developer shall not be liable for any indirect, incidental or consequential damages arising from the use of this app.\n\n6. Changes\nThese terms may be updated in future versions of the app; continued use after an update means you accept the revised terms.\n\nQuestions or feedback: use the contact details on the app's store listing."
   },
   "pt": {
+    "install_banner_text": "Instalar o Basic Card Score na tela inicial",
+    "install_banner_action": "Instalar",
+    "install_banner_ios_hint": "Toque em Compartilhar e depois em «Adicionar à Tela de Início»",
     "logo_subtitle": "contador de pontos para jogos de cartas",
     "target_score_label": "Pontuação alvo",
     "rounds_played_label": "Rodadas jogadas",
@@ -245,6 +260,9 @@ window.I18N = {
     "license_text": "Last updated: December 2026\n\nBasic Card Score is a free, unofficial scorekeeping tool for card games. It is not produced, endorsed, or affiliated with the publisher or rights holder of any specific card game; all related trademarks belong to their respective owners.\n\nBy using this app, you agree to the following:\n\n1. As-is, no warranty\nThis app is provided \"as is\", without warranty of any kind. The developer makes no guarantee that scores, totals or win detection are error-free, and is not responsible for any dispute arising from a game scored with this app.\n\n2. Your data stays on your device\nBasic Card Score does not collect, transmit or share any personal data. Player names and the target score are saved locally on your device only, so they're there the next time you open the app. Uninstalling the app deletes this data permanently.\n\n3. No account, no ads, no in-app purchases\nThe app works fully offline and does not require an account, display ads, or sell anything within the app.\n\n4. Age suitability\nThis app has no age restriction; it contains no objectionable content.\n\n5. Limitation of liability\nTo the fullest extent permitted by law, the developer shall not be liable for any indirect, incidental or consequential damages arising from the use of this app.\n\n6. Changes\nThese terms may be updated in future versions of the app; continued use after an update means you accept the revised terms.\n\nQuestions or feedback: use the contact details on the app's store listing."
   },
   "hi": {
+    "install_banner_text": "Basic Card Score को होम स्क्रीन पर इंस्टॉल करें",
+    "install_banner_action": "इंस्टॉल करें",
+    "install_banner_ios_hint": "शेयर पर टैप करें, फिर \"होम स्क्रीन पर जोड़ें\"",
     "logo_subtitle": "कार्ड गेम के लिए स्कोर काउंटर",
     "target_score_label": "लक्ष्य स्कोर",
     "rounds_played_label": "खेले गए राउंड",
@@ -294,6 +312,9 @@ window.I18N = {
     "license_text": "Last updated: December 2026\n\nBasic Card Score is a free, unofficial scorekeeping tool for card games. It is not produced, endorsed, or affiliated with the publisher or rights holder of any specific card game; all related trademarks belong to their respective owners.\n\nBy using this app, you agree to the following:\n\n1. As-is, no warranty\nThis app is provided \"as is\", without warranty of any kind. The developer makes no guarantee that scores, totals or win detection are error-free, and is not responsible for any dispute arising from a game scored with this app.\n\n2. Your data stays on your device\nBasic Card Score does not collect, transmit or share any personal data. Player names and the target score are saved locally on your device only, so they're there the next time you open the app. Uninstalling the app deletes this data permanently.\n\n3. No account, no ads, no in-app purchases\nThe app works fully offline and does not require an account, display ads, or sell anything within the app.\n\n4. Age suitability\nThis app has no age restriction; it contains no objectionable content.\n\n5. Limitation of liability\nTo the fullest extent permitted by law, the developer shall not be liable for any indirect, incidental or consequential damages arising from the use of this app.\n\n6. Changes\nThese terms may be updated in future versions of the app; continued use after an update means you accept the revised terms.\n\nQuestions or feedback: use the contact details on the app's store listing."
   },
   "id": {
+    "install_banner_text": "Instal Basic Card Score di layar utama",
+    "install_banner_action": "Instal",
+    "install_banner_ios_hint": "Ketuk Bagikan, lalu \"Tambah ke Layar Utama\"",
     "logo_subtitle": "penghitung skor untuk permainan kartu",
     "target_score_label": "Skor target",
     "rounds_played_label": "Ronde dimainkan",
@@ -343,6 +364,9 @@ window.I18N = {
     "license_text": "Last updated: December 2026\n\nBasic Card Score is a free, unofficial scorekeeping tool for card games. It is not produced, endorsed, or affiliated with the publisher or rights holder of any specific card game; all related trademarks belong to their respective owners.\n\nBy using this app, you agree to the following:\n\n1. As-is, no warranty\nThis app is provided \"as is\", without warranty of any kind. The developer makes no guarantee that scores, totals or win detection are error-free, and is not responsible for any dispute arising from a game scored with this app.\n\n2. Your data stays on your device\nBasic Card Score does not collect, transmit or share any personal data. Player names and the target score are saved locally on your device only, so they're there the next time you open the app. Uninstalling the app deletes this data permanently.\n\n3. No account, no ads, no in-app purchases\nThe app works fully offline and does not require an account, display ads, or sell anything within the app.\n\n4. Age suitability\nThis app has no age restriction; it contains no objectionable content.\n\n5. Limitation of liability\nTo the fullest extent permitted by law, the developer shall not be liable for any indirect, incidental or consequential damages arising from the use of this app.\n\n6. Changes\nThese terms may be updated in future versions of the app; continued use after an update means you accept the revised terms.\n\nQuestions or feedback: use the contact details on the app's store listing."
   },
   "ru": {
+    "install_banner_text": "Установите Basic Card Score на главный экран",
+    "install_banner_action": "Установить",
+    "install_banner_ios_hint": "Нажмите «Поделиться», затем «На экран «Домой»»",
     "logo_subtitle": "счётчик очков для карточных игр",
     "target_score_label": "Целевой счёт",
     "rounds_played_label": "Сыграно раундов",
@@ -392,6 +416,9 @@ window.I18N = {
     "license_text": "Last updated: December 2026\n\nBasic Card Score is a free, unofficial scorekeeping tool for card games. It is not produced, endorsed, or affiliated with the publisher or rights holder of any specific card game; all related trademarks belong to their respective owners.\n\nBy using this app, you agree to the following:\n\n1. As-is, no warranty\nThis app is provided \"as is\", without warranty of any kind. The developer makes no guarantee that scores, totals or win detection are error-free, and is not responsible for any dispute arising from a game scored with this app.\n\n2. Your data stays on your device\nBasic Card Score does not collect, transmit or share any personal data. Player names and the target score are saved locally on your device only, so they're there the next time you open the app. Uninstalling the app deletes this data permanently.\n\n3. No account, no ads, no in-app purchases\nThe app works fully offline and does not require an account, display ads, or sell anything within the app.\n\n4. Age suitability\nThis app has no age restriction; it contains no objectionable content.\n\n5. Limitation of liability\nTo the fullest extent permitted by law, the developer shall not be liable for any indirect, incidental or consequential damages arising from the use of this app.\n\n6. Changes\nThese terms may be updated in future versions of the app; continued use after an update means you accept the revised terms.\n\nQuestions or feedback: use the contact details on the app's store listing."
   },
   "it": {
+    "install_banner_text": "Installa Basic Card Score sulla schermata Home",
+    "install_banner_action": "Installa",
+    "install_banner_ios_hint": "Tocca Condividi, poi \"Aggiungi a Home\"",
     "logo_subtitle": "contatore di punti per giochi di carte",
     "target_score_label": "Punteggio obiettivo",
     "rounds_played_label": "Turni giocati",

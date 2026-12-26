@@ -6,11 +6,12 @@
 // manual cache-busting step. Offline, the last successfully fetched (or pre-cached) copy is
 // served instead, so the app keeps working with no network at all after a first visit.
 //
-// Bump CACHE_NAME on every deploy that changes any file under ASSETS. The browser only checks
-// for a new service-worker.js (and discards old caches, see 'activate' below) when this file's
-// bytes change — if CACHE_NAME stays the same, a stale pre-install cache could be served to a
-// user who never goes online again before the old entry is overwritten by the fetch handler.
-const CACHE_NAME = 'basic-card-score-v2';
+// __COMMIT__ is substituted by .github/workflows/pages.yml with the short commit SHA of the
+// deploy, so CACHE_NAME changes on every deploy even when no file under ASSETS changed — the
+// browser then always detects new service-worker.js bytes and runs 'activate' below, which
+// deletes every cache that isn't the new CACHE_NAME. Left as-is, this placeholder is still a
+// valid (just unversioned) cache name for local testing straight from the checkout.
+const CACHE_NAME = 'bcs-1.0.0-__COMMIT__';
 const ASSETS = [
   './',
   './index.html',
