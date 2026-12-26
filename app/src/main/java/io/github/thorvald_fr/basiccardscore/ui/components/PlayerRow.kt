@@ -75,7 +75,7 @@ fun PlayerRow(
     val totalColor = nameColor
 
     Column(modifier = modifier.fillMaxWidth()) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             BasicTextField(
                 value = player.name,
                 onValueChange = { player.name = it },
@@ -88,10 +88,13 @@ fun PlayerRow(
                     textAlign = TextAlign.Center,
                 ),
                 cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.fillMaxWidth(),
             )
             if (canRemove && !isLocked) {
-                IconButton(onClick = onRemove, modifier = Modifier.size(32.dp)) {
+                IconButton(
+                    onClick = onRemove,
+                    modifier = Modifier.align(Alignment.CenterEnd).size(32.dp),
+                ) {
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = stringResource(R.string.remove_player),
