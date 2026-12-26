@@ -7,8 +7,8 @@
     <string name="player_name_default">Joueur %1$d</string>
     <string name="team_name_default">Équipe %1$d</string>
     <string name="team_members_hint">Membres (ex. Alice et Bob)</string>
-    <string name="belote_hint">Cochez la case sous le score d\'une manche si l\'équipe a fait la belote (+20 points).</string>
-    <string name="belote_checkbox_description">A fait belote (+20 points)</string>
+    <string name="belote_column_label">Belote</string>
+    <string name="score_column_label">Points</string>
     <string name="add_player">Ajouter un joueur</string>
     <string name="new_game">Nouvelle partie</string>
     <string name="end_round">Fin de tour</string>

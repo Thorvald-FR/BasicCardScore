@@ -67,6 +67,7 @@ import io.github.thorvald_fr.basiccardscore.BuildConfig
 import io.github.thorvald_fr.basiccardscore.R
 import io.github.thorvald_fr.basiccardscore.ui.components.AppLogo
 import io.github.thorvald_fr.basiccardscore.ui.components.SparkleOverlay
+import io.github.thorvald_fr.basiccardscore.ui.components.BeloteScoreTable
 import io.github.thorvald_fr.basiccardscore.ui.components.PlayerRow
 import io.github.thorvald_fr.basiccardscore.ui.games.EndCondition
 import io.github.thorvald_fr.basiccardscore.ui.games.WinDirection
@@ -169,24 +170,38 @@ fun ScoreScreen(viewModel: GameViewModel = viewModel()) {
                 }
             }
 
-            items(viewModel.players, key = { it.id }) { player ->
-                PlayerRow(
-                    player = player,
-                    isWinner = isGameOver && player in winners,
-                    isLocked = isGameOver,
-                    canRemove = viewModel.players.size > GameViewModel.MIN_PLAYERS,
-                    allowNegativeScores = viewModel.selectedGame?.allowNegativeScores ?: false,
-                    showMembersField = viewModel.selectedGame?.teamsMode == true,
-                    hasBeloteBonus = viewModel.selectedGame?.hasBeloteBonus == true,
-                    onRemove = { viewModel.removePlayer(player) },
-                    onPendingScoreChange = { viewModel.setPendingScore(player, it) },
-                    onRoundScoreChange = { index, value -> viewModel.setRoundScore(player, index, value) },
-                    onPendingBeloteToggle = { viewModel.setPendingBelote(player, !player.pendingBelote) },
-                    onRoundBeloteToggle = { index ->
-                        val checked = player.rounds.getOrNull(index)?.hasBelote ?: false
-                        viewModel.setRoundBelote(player, index, !checked)
-                    },
-                )
+            if (viewModel.selectedGame?.hasBeloteBonus == true && viewModel.players.size == 2) {
+                item {
+                    val teamA = viewModel.players[0]
+                    val teamB = viewModel.players[1]
+                    BeloteScoreTable(
+                        teamA = teamA,
+                        teamB = teamB,
+                        isLocked = isGameOver,
+                        isWinnerA = isGameOver && teamA in winners,
+                        isWinnerB = isGameOver && teamB in winners,
+                        onPendingScoreChange = { player, value -> viewModel.setPendingScore(player, value) },
+                        onRoundScoreChange = { player, index, value -> viewModel.setRoundScore(player, index, value) },
+                        onPendingBeloteToggle = { player -> viewModel.setPendingBelote(player, !player.pendingBelote) },
+                        onRoundBeloteToggle = { player, index ->
+                            val checked = player.rounds.getOrNull(index)?.hasBelote ?: false
+                            viewModel.setRoundBelote(player, index, !checked)
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            } else {
+                items(viewModel.players, key = { it.id }) { player ->
+                    PlayerRow(
+                        player = player,
+                        isWinner = isGameOver && player in winners,
+                        isLocked = isGameOver,
+                        canRemove = viewModel.players.size > GameViewModel.MIN_PLAYERS,
+                        allowNegativeScores = viewModel.selectedGame?.allowNegativeScores ?: false,
+                        showMembersField = viewModel.selectedGame?.teamsMode == true,
+                        onRemove = { viewModel.removePlayer(player) },
+                    )
+                }
             }
 
             item {

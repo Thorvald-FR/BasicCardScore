@@ -13,8 +13,8 @@
     <string name="player_name_default">Player %1$d</string>
     <string name="team_name_default">Team %1$d</string>
     <string name="team_members_hint">Members (e.g. Alice and Bob)</string>
-    <string name="belote_hint">Check the box under a round\'s score if that team had belote (+20 points).</string>
-    <string name="belote_checkbox_description">Had belote (+20 points)</string>
+    <string name="belote_column_label">Belote</string>
+    <string name="score_column_label">Points</string>
     <string name="add_player">Add a player</string>
     <string name="new_game">New game</string>
     <string name="end_round">End round</string>

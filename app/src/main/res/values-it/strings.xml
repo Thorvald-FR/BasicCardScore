@@ -7,8 +7,8 @@
     <string name="player_name_default">Giocatore %1$d</string>
     <string name="team_name_default">Squadra %1$d</string>
     <string name="team_members_hint">Membri (es. Alice e Bob)</string>
-    <string name="belote_hint">Seleziona la casella sotto il punteggio di un turno se quella squadra ha fatto belote (+20 punti).</string>
-    <string name="belote_checkbox_description">Ha fatto belote (+20 punti)</string>
+    <string name="belote_column_label">Belote</string>
+    <string name="score_column_label">Punti</string>
     <string name="add_player">Aggiungi giocatore</string>
     <string name="new_game">Nuova partita</string>
     <string name="end_round">Termina turno</string>

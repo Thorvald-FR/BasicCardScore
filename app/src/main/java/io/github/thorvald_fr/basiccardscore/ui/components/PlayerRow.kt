@@ -1,8 +1,6 @@
 package io.github.thorvald_fr.basiccardscore.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,8 +36,6 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -53,8 +49,9 @@ import io.github.thorvald_fr.basiccardscore.ui.RoundEntry
 import io.github.thorvald_fr.basiccardscore.ui.theme.Ink
 import io.github.thorvald_fr.basiccardscore.ui.theme.RoundColors
 
-/** Keeps digits and, when [allowNegative], a single leading "-" — never a sign in the middle. */
-private fun sanitizeScoreInput(raw: String, allowNegative: Boolean, maxDigits: Int = Int.MAX_VALUE): String {
+/** Keeps digits and, when [allowNegative], a single leading "-" — never a sign in the middle.
+ *  Internal rather than private: also used by [BeloteScoreTable], Belote's own table layout. */
+internal fun sanitizeScoreInput(raw: String, allowNegative: Boolean, maxDigits: Int = Int.MAX_VALUE): String {
     val digits = raw.filter { it.isDigit() }.take(maxDigits)
     return if (allowNegative && raw.startsWith("-")) "-$digits" else digits
 }
@@ -67,12 +64,7 @@ fun PlayerRow(
     canRemove: Boolean,
     allowNegativeScores: Boolean,
     showMembersField: Boolean,
-    hasBeloteBonus: Boolean,
     onRemove: () -> Unit,
-    onPendingScoreChange: (String) -> Unit,
-    onRoundScoreChange: (Int, String) -> Unit,
-    onPendingBeloteToggle: () -> Unit,
-    onRoundBeloteToggle: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val nameColor = when {
@@ -110,14 +102,6 @@ fun PlayerRow(
         if (showMembersField) {
             MembersField(player = player, isLocked = isLocked)
         }
-        if (hasBeloteBonus) {
-            Text(
-                text = stringResource(R.string.belote_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 4.dp),
-            )
-        }
         Spacer(modifier = Modifier.padding(top = 6.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -139,11 +123,6 @@ fun PlayerRow(
                 player = player,
                 enabled = !isLocked,
                 allowNegativeScores = allowNegativeScores,
-                hasBeloteBonus = hasBeloteBonus,
-                onPendingScoreChange = onPendingScoreChange,
-                onRoundScoreChange = onRoundScoreChange,
-                onPendingBeloteToggle = onPendingBeloteToggle,
-                onRoundBeloteToggle = onRoundBeloteToggle,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -152,9 +131,10 @@ fun PlayerRow(
 
 /** Free-text "who's on this team" field, shown only for a teams-mode game (see
  *  [io.github.thorvald_fr.basiccardscore.ui.games.GameRules.teamsMode]) — a description like
- *  "Alice & Bob", not a structured per-player assignment. */
+ *  "Alice & Bob", not a structured per-player assignment. Internal rather than private: also
+ *  used by [BeloteScoreTable]. */
 @Composable
-private fun MembersField(player: PlayerState, isLocked: Boolean) {
+internal fun MembersField(player: PlayerState, isLocked: Boolean) {
     val textColor = MaterialTheme.colorScheme.onSurfaceVariant
     BasicTextField(
         value = player.members,
@@ -184,11 +164,6 @@ private fun RoundHistoryBar(
     player: PlayerState,
     enabled: Boolean,
     allowNegativeScores: Boolean,
-    hasBeloteBonus: Boolean,
-    onPendingScoreChange: (String) -> Unit,
-    onRoundScoreChange: (Int, String) -> Unit,
-    onPendingBeloteToggle: () -> Unit,
-    onRoundBeloteToggle: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
@@ -204,38 +179,22 @@ private fun RoundHistoryBar(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         itemsIndexed(player.rounds) { index, entry ->
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                RoundChip(
-                    entry = entry,
-                    color = RoundColors[index % RoundColors.size],
-                    enabled = enabled,
-                    allowNegativeScores = allowNegativeScores,
-                    onValueChange = { onRoundScoreChange(index, it) },
-                )
-                if (hasBeloteBonus) {
-                    BeloteToggle(
-                        checked = entry.hasBelote,
-                        enabled = enabled,
-                        onToggle = { onRoundBeloteToggle(index) },
-                    )
-                }
-            }
+            RoundChip(
+                entry = entry,
+                color = RoundColors[index % RoundColors.size],
+                enabled = enabled,
+                allowNegativeScores = allowNegativeScores,
+                onValueChange = { entry.text = sanitizeScoreInput(it, allowNegativeScores, maxDigits = 3) },
+            )
         }
         if (enabled) {
             item {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    RoundInputChip(
-                        value = player.pendingInput,
-                        onValueChange = { onPendingScoreChange(sanitizeScoreInput(it, allowNegativeScores)) },
-                    )
-                    if (hasBeloteBonus) {
-                        BeloteToggle(
-                            checked = player.pendingBelote,
-                            enabled = true,
-                            onToggle = onPendingBeloteToggle,
-                        )
-                    }
-                }
+                RoundInputChip(
+                    value = player.pendingInput,
+                    onValueChange = {
+                        player.pendingInput = sanitizeScoreInput(it, allowNegativeScores)
+                    },
+                )
             }
         }
     }
@@ -266,7 +225,7 @@ private fun RoundChip(
             CompositionLocalProvider(LocalContentColor provides Ink) {
                 BasicTextField(
                     value = entry.text,
-                    onValueChange = { onValueChange(sanitizeScoreInput(it, allowNegativeScores, maxDigits = 3)) },
+                    onValueChange = onValueChange,
                     singleLine = true,
                     textStyle = TextStyle(
                         color = Ink,
@@ -287,39 +246,6 @@ private fun RoundChip(
                 text = entry.text,
                 style = MaterialTheme.typography.labelLarge,
                 color = dimmedTextColor,
-            )
-        }
-    }
-}
-
-/**
- * Small checkbox-like toggle for a round's "belote" bonus (see [GameRules.hasBeloteBonus]),
- * shown under a [RoundChip]/[RoundInputChip]. No material Checkbox (its minimum touch target is
- * wider than the 36dp chip it sits under) — a plain clickable box instead, same aesthetic as the
- * app's other hand-built chips.
- */
-@Composable
-private fun BeloteToggle(checked: Boolean, enabled: Boolean, onToggle: () -> Unit) {
-    val borderColor = MaterialTheme.colorScheme.outlineVariant
-    val fillColor = MaterialTheme.colorScheme.primary
-    val description = stringResource(R.string.belote_checkbox_description)
-    Box(
-        modifier = Modifier
-            .padding(top = 4.dp)
-            .size(20.dp)
-            .clip(RoundedCornerShape(4.dp))
-            .then(if (enabled) Modifier.clickable(onClick = onToggle) else Modifier)
-            .background(if (checked) fillColor else Color.Transparent)
-            .border(width = 1.5.dp, color = borderColor, shape = RoundedCornerShape(4.dp))
-            .semantics { contentDescription = description },
-        contentAlignment = Alignment.Center,
-    ) {
-        if (checked) {
-            Text(
-                text = "\u2713",
-                color = Ink,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
             )
         }
     }
