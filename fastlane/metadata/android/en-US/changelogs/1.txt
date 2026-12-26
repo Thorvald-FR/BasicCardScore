@@ -1,1 +1,3 @@
 Initial release.
+
+Basic Card Score is a free, offline score counter for card games. It supports 7 games, each with its own rules: Flip 7, Uno, Skyjo, 6 qui prend!, Papayoo, Skull King and Belote (with a dedicated teams mode). Automatic win detection with ties, podium and sparkle animation. Light/dark theme. Translated into 9 languages.

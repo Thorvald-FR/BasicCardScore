@@ -1,1 +1,3 @@
 Première version.
+
+Basic Card Score est un compteur de points gratuit et hors ligne pour les jeux de cartes. Il prend en charge 7 jeux, chacun avec ses propres règles : Flip 7, Uno, Skyjo, 6 qui prend !, Papayoo, Skull King et Belote (avec un mode équipes dédié). Détection automatique de la victoire avec égalités, podium et animation de paillettes. Thème clair/sombre. Traduit en 9 langues.
