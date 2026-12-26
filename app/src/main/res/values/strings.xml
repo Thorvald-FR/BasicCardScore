@@ -49,5 +49,5 @@
     <string name="switch_game_dialog_cancel">Cancel</string>
     <string name="about_dialog_title">About the card games</string>
     <string name="about_version_label">Version %1$s</string>
-    <string name="about_text">"Basic Card Score is an independent, unofficial scorekeeping tool. It is not produced, endorsed, licensed or affiliated by the publishers of the card games listed below. All related trademarks and card game names belong to their respective owners.\n\n• Flip 7 — The Op Games\n• Uno — Mattel\n• Skyjo — Magilano\n• 6 qui prend! — Amigo Spiele (French edition: Gigamic)\n• Papayoo — Gigamic\n• Skull King — Grandpa Beck\'s Games\n• Belote — traditional game, no publisher or trademark holder"</string>
+    <string name="about_text">"Basic Card Score is an independent, unofficial scorekeeping tool. It is not produced, endorsed, licensed or affiliated by the publishers of the card games listed below. All related trademarks and card game names belong to their respective owners.\n\nGames mentioned and their publishers\n\n• Flip 7 — USAopoly, Inc. (The Op)\n• Uno — Mattel\n• Skyjo — Magilano (Alexander Bernhardt)\n• 6 qui prend! — AMIGO Spiel + Freizeit (French edition: Gigamic)\n• Papayoo — Gigamic\n• Skull King — Grandpa Beck\'s Games\n• Belote — traditional game"</string>
 </resources>

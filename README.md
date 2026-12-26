@@ -25,13 +25,15 @@ Application Android pour compter les points de plusieurs jeux de cartes.
 
 Basic Card Score est un outil de comptage de points indépendant et non officiel. Il n'est produit, approuvé, autorisé ou affilié par aucun éditeur des jeux de cartes listés ci-dessous. Toutes les marques et tous les noms de jeux apparentés appartiennent à leurs propriétaires respectifs (liste identique à celle du dialogue « À propos » de l'app) :
 
-- Flip 7 — The Op Games
+### Jeux cités et leurs éditeurs
+
+- Flip 7 — USAopoly, Inc. (The Op)
 - Uno — Mattel
-- Skyjo — Magilano
-- 6 qui prend ! — Amigo Spiele (édition française : Gigamic)
+- Skyjo — Magilano (Alexander Bernhardt)
+- 6 qui prend ! — AMIGO Spiel + Freizeit (édition française : Gigamic)
 - Papayoo — Gigamic
 - Skull King — Grandpa Beck's Games
-- Belote — jeu traditionnel, sans éditeur ni détenteur de marque
+- Belote — jeu traditionnel
 
 ## Installation / Téléchargement
 
@@ -115,13 +117,15 @@ Built with Kotlin and Jetpack Compose (Material3), single Gradle module `:app`.
 
 Basic Card Score is an independent, unofficial scorekeeping tool. It is not produced, endorsed, licensed or affiliated by the publishers of the card games listed below. All related trademarks and card game names belong to their respective owners (same list as the app's "About" dialog):
 
-- Flip 7 — The Op Games
+### Games mentioned and their publishers
+
+- Flip 7 — USAopoly, Inc. (The Op)
 - Uno — Mattel
-- Skyjo — Magilano
-- 6 qui prend! — Amigo Spiele (French edition: Gigamic)
+- Skyjo — Magilano (Alexander Bernhardt)
+- 6 qui prend! — AMIGO Spiel + Freizeit (French edition: Gigamic)
 - Papayoo — Gigamic
 - Skull King — Grandpa Beck's Games
-- Belote — traditional game, no publisher or trademark holder
+- Belote — traditional game
 
 ### Installation / Download
 

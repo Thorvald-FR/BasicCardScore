@@ -42,5 +42,5 @@
     <string name="switch_game_dialog_cancel">रद्द करें</string>
     <string name="about_dialog_title">खेलों के बारे में</string>
     <string name="about_version_label">संस्करण %1$s</string>
-    <string name="about_text">"Basic Card Score एक स्वतंत्र, गैर-आधिकारिक स्कोर गिनने वाला टूल है। यह नीचे सूचीबद्ध कार्ड गेम्स के प्रकाशकों द्वारा निर्मित, समर्थित, लाइसेंस प्राप्त या संबद्ध नहीं है। संबंधित सभी ट्रेडमार्क और गेम के नाम उनके संबंधित मालिकों के हैं।\n\n• Flip 7 — The Op Games\n• Uno — Mattel\n• Skyjo — Magilano\n• 6 qui prend! — Amigo Spiele (फ़्रेंच संस्करण: Gigamic)\n• Papayoo — Gigamic\n• Skull King — Grandpa Beck\'s Games\n• Belote — पारंपरिक खेल, कोई प्रकाशक या ट्रेडमार्क धारक नहीं"</string>
+    <string name="about_text">"Basic Card Score एक स्वतंत्र, गैर-आधिकारिक स्कोर गिनने वाला टूल है। यह नीचे सूचीबद्ध कार्ड गेम्स के प्रकाशकों द्वारा निर्मित, समर्थित, लाइसेंस प्राप्त या संबद्ध नहीं है। संबंधित सभी ट्रेडमार्क और गेम के नाम उनके संबंधित मालिकों के हैं।\n\nउल्लिखित खेल और उनके प्रकाशक\n\n• Flip 7 — USAopoly, Inc. (The Op)\n• Uno — Mattel\n• Skyjo — Magilano (Alexander Bernhardt)\n• 6 qui prend! — AMIGO Spiel + Freizeit (फ़्रेंच संस्करण: Gigamic)\n• Papayoo — Gigamic\n• Skull King — Grandpa Beck\'s Games\n• Belote — पारंपरिक खेल"</string>
 </resources>

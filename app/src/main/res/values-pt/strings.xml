@@ -42,5 +42,5 @@
     <string name="switch_game_dialog_cancel">Cancelar</string>
     <string name="about_dialog_title">Sobre os jogos</string>
     <string name="about_version_label">Versão %1$s</string>
-    <string name="about_text">"Basic Card Score é uma ferramenta de contagem de pontos independente e não oficial. Não é produzida, endossada, licenciada ou afiliada pelos editores dos jogos de cartas listados abaixo. Todas as marcas e nomes de jogos relacionados pertencem aos seus respectivos proprietários.\n\n• Flip 7 — The Op Games\n• Uno — Mattel\n• Skyjo — Magilano\n• 6 qui prend! — Amigo Spiele (edição francesa: Gigamic)\n• Papayoo — Gigamic\n• Skull King — Grandpa Beck\'s Games\n• Belote — jogo tradicional, sem editora nem detentor de marca"</string>
+    <string name="about_text">"Basic Card Score é uma ferramenta de contagem de pontos independente e não oficial. Não é produzida, endossada, licenciada ou afiliada pelos editores dos jogos de cartas listados abaixo. Todas as marcas e nomes de jogos relacionados pertencem aos seus respectivos proprietários.\n\nJogos mencionados e suas editoras\n\n• Flip 7 — USAopoly, Inc. (The Op)\n• Uno — Mattel\n• Skyjo — Magilano (Alexander Bernhardt)\n• 6 qui prend! — AMIGO Spiel + Freizeit (edição francesa: Gigamic)\n• Papayoo — Gigamic\n• Skull King — Grandpa Beck\'s Games\n• Belote — jogo tradicional"</string>
 </resources>
