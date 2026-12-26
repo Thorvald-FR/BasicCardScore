@@ -325,8 +325,20 @@ fun AboutDialog(onDismiss: () -> Unit) {
         },
         title = { Text(stringResource(R.string.about_dialog_title)) },
         text = {
-            Box(modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
-                Text(stringResource(R.string.about_text))
+            Column {
+                Text(
+                    text = stringResource(R.string.about_version_label, BuildConfig.VERSION_NAME),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Box(
+                    modifier = Modifier
+                        .padding(top = 8.dp)
+                        .heightIn(max = 420.dp)
+                        .verticalScroll(rememberScrollState()),
+                ) {
+                    Text(stringResource(R.string.about_text))
+                }
             }
         },
     )
