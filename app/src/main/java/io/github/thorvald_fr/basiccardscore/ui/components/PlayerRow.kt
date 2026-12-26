@@ -145,11 +145,11 @@ internal fun MembersField(player: PlayerState, isLocked: Boolean) {
         onValueChange = { player.members = it },
         readOnly = isLocked,
         singleLine = true,
-        textStyle = TextStyle(color = textColor, fontSize = 14.sp),
+        textStyle = TextStyle(color = textColor, fontSize = 14.sp, textAlign = TextAlign.Center),
         cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
         modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
         decorationBox = { inner ->
-            Box {
+            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 if (player.members.isEmpty()) {
                     Text(
                         text = stringResource(R.string.team_members_hint),
