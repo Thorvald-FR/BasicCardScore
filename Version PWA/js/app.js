@@ -374,6 +374,9 @@ function ruleSummary(game) {
   return t('rule_summary_fixed_rounds_players_lowest');
 }
 
+const LIBERAPAY_URL = 'https://liberapay.com/Thorvald-FR';
+const GITHUB_SPONSORS_URL = 'https://github.com/sponsors/Thorvald-FR';
+
 function overflowMenuHtml() {
   return `
     <div class="overflow-wrap">
@@ -383,6 +386,8 @@ function overflowMenuHtml() {
           ? `<div class="dropdown-menu" id="overflow-menu">
               <button data-action="show-about">${t('menu_about')}</button>
               <button data-action="show-license">${t('menu_license')}</button>
+              <a href="${LIBERAPAY_URL}" target="_blank" rel="noopener">${t('menu_support_liberapay')}</a>
+              <a href="${GITHUB_SPONSORS_URL}" target="_blank" rel="noopener">${t('menu_support_github_sponsors')}</a>
             </div>`
           : ''
       }

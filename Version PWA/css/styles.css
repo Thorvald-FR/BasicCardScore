@@ -161,7 +161,8 @@ button {
   z-index: 50;
 }
 
-.dropdown-menu button {
+.dropdown-menu button,
+.dropdown-menu a {
   display: block;
   width: 100%;
   text-align: left;
@@ -170,10 +171,13 @@ button {
   padding: 10px 16px;
   font-size: 14px;
   color: var(--on-surface);
+  text-decoration: none;
   cursor: pointer;
+  box-sizing: border-box;
 }
 
-.dropdown-menu button:hover {
+.dropdown-menu button:hover,
+.dropdown-menu a:hover {
   background: var(--surface-variant);
 }
 
